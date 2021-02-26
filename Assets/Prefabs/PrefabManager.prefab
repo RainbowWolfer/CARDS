@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4007113890616557094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4007113890616557088}
+  - component: {fileID: 4007113890616557089}
+  - component: {fileID: 4007113889598093295}
+  m_Layer: 0
+  m_Name: PrefabManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4007113890616557088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007113890616557094}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4007113890616557089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007113890616557094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91cb80003bb8674d99094aa66c3f0ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultPlate_0:
+    id: 0
+    displayName: Empty Plate
+    description: 
+    gameObject: {fileID: 982128083156626128, guid: 39412924d493b294c84049b5a6e3b9b6,
+      type: 3}
+    sprite: {fileID: 21300000, guid: 1a89a2ee07f136b4db3b007277b45c2a, type: 3}
+  friendlySpawnSection_1:
+    id: 1
+    displayName: Spawn Section
+    description: Where you can depoly your Tank
+    gameObject: {fileID: 2530005237106663442, guid: 5a4c273f625cc8f43b94c69cf6ff27ad,
+      type: 3}
+    sprite: {fileID: 21300000, guid: 2a7aef9a4144f5a4c996d2e44e59c93e, type: 3}
+  exitPoint_2:
+    id: 2
+    displayName: Exit Point
+    description: The Destination Point In Evacuation Mode
+    gameObject: {fileID: 2628686019667119091, guid: f7e9d4d9acf1014489222d6cef5e7e62,
+      type: 3}
+    sprite: {fileID: 21300000, guid: a71e432e1aabea24f984007d69a3930b, type: 3}
+  normalEnemy_3:
+    id: 3
+    displayName: Normal Enemy
+    description: Just a Dummy Enemy.
+    gameObject: {fileID: 8261453028456018309, guid: 7e2d9890d688e3a408970403af6dd559,
+      type: 3}
+    sprite: {fileID: 21300000, guid: 0820441b9b77aa24dbf201b9a1c84c77, type: 3}
+  defaultCube_20:
+    id: 20
+    displayName: Default Cube
+    description: Cube, Nothing more than a cube.
+    gameObject: {fileID: 1016671454181146722, guid: 5af8fbfcf978b63439bbb2f29762f317,
+      type: 3}
+    sprite: {fileID: 21300000, guid: a2255051140ce6d418d2f783bc32233f, type: 3}
+  singalTower_21:
+    id: 21
+    displayName: Singal Tower
+    description: Used to transmit digital information throughout radio.
+    gameObject: {fileID: 7857463331015806606, guid: b5d232ccfe325424e895f00b1c29260e,
+      type: 3}
+    sprite: {fileID: 21300000, guid: ca0e73bfaf838d342925a666b5da9f84, type: 3}
+  house01_22:
+    id: 22
+    displayName: House 01
+    description: A House for a good looking right?
+    gameObject: {fileID: 2437475172866392279, guid: efe6915c6a5a4da41a0746e88e958300,
+      type: 3}
+    sprite: {fileID: 21300000, guid: e89706803896240419d05e00c9ecd551, type: 3}
+  defenceFence_40:
+    id: 40
+    displayName: Defence Fence
+    description: IDK
+    gameObject: {fileID: 8617611328548469504, guid: 1ee9cedd4fff66d4fb1d6cec0fa8368d,
+      type: 3}
+    sprite: {fileID: 0}
+--- !u!114 &4007113889598093295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007113890616557094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 787eda4f8b82ed748a90e89a57346131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  all:
+  - {fileID: 919132149155446097, guid: 2ba0d83ba936d344b8a0cfb42b0e593e, type: 3}
+  - {fileID: 919132149155446097, guid: 18ba18cea0fc56e41b8ce2a8cdd2c82a, type: 3}
+  - {fileID: 919132149155446097, guid: e28203deeb8e260488750b1e7ae39987, type: 3}
+  - {fileID: 919132149155446097, guid: 28733b250bbde8642a4827a5f9cd1dbf, type: 3}
+  - {fileID: 919132149155446097, guid: 484527e1397d57f43a2e3b2a6b16d334, type: 3}
+  - {fileID: 919132149155446097, guid: 856843cc4b675cc47b6a458772e47276, type: 3}
+  - {fileID: 919132149155446097, guid: ce6563455d627a44399a225c58d17fb1, type: 3}
+  - {fileID: 919132149155446097, guid: 7bf3a1fb4b70b894b86c8127fc85536b, type: 3}
+  - {fileID: 919132149155446097, guid: af2039429313ab04da4213f4680c69b3, type: 3}
+  - {fileID: 919132149155446097, guid: ea0373f10334d934b90746305251a7b2, type: 3}
+  - {fileID: 919132149155446097, guid: db3af7ea74ab4fe4ab82513af06ef989, type: 3}
+  - {fileID: 919132149155446097, guid: cc966afdca2f74f409da98e000602400, type: 3}
+  - {fileID: 919132149155446097, guid: 35328287f58938f4180d04edc97bfb3f, type: 3}
+  - {fileID: 919132149155446097, guid: 7b0f1a946f43dfe4c8cc428d4557475b, type: 3}
+  - {fileID: 919132149155446097, guid: ac2f347176d29584e916acdbd66632dd, type: 3}
+  - {fileID: 919132149155446097, guid: f4b29402f92fcb640ae276fed898703e, type: 3}
+  - {fileID: 919132149155446097, guid: 5a1c56126c5ae0147823a2e37506bffc, type: 3}
+  - {fileID: 919132149155446097, guid: df9f4d4818ce56e4d84d94d954aa626d, type: 3}
+  - {fileID: 919132149155446097, guid: 555803f0fe641f14dbe30330df14cc10, type: 3}
+  - {fileID: 919132149155446097, guid: e5d174c0f525f1a4fab085fc3e014479, type: 3}
+  - {fileID: 919132149155446097, guid: e5ff3deb3d38f264097fa9731264760f, type: 3}
+  - {fileID: 919132149155446097, guid: 86fc863b8c954844b87bdcdc02df71ea, type: 3}
+  - {fileID: 919132149155446097, guid: abb2083f89b0c5f4e8b3ebf750ef75c2, type: 3}
+  - {fileID: 919132149155446097, guid: 03587689517f28b4da86e140a5cdb1cd, type: 3}
+  - {fileID: 919132149155446097, guid: 938e14711b51f804888bf6bbf91994b5, type: 3}
+  - {fileID: 919132149155446097, guid: 83d21e0531c284548a979782487a4afa, type: 3}
+  - {fileID: 919132149155446097, guid: ec7bd5f79af73174dbb25ecbf6025373, type: 3}
+  - {fileID: 919132149155446097, guid: 7310f0788daaa1848bdc8ed0e7a02610, type: 3}
+  - {fileID: 919132149155446097, guid: 0a5a8885a7c2c08428fcc7c6ccbd1ba7, type: 3}
+  - {fileID: 919132149155446097, guid: bd3ae973625ee034897cc3c3a9cd1cbe, type: 3}
+  - {fileID: 919132149155446097, guid: c422a656a29f8ce4585514b24ab098e6, type: 3}
+  - {fileID: 919132149155446097, guid: eb2d4ddb7648fc040afe861d96e0cba6, type: 3}
+  - {fileID: 919132149155446097, guid: 1e77c849a82ee404b9059b38a269d176, type: 3}
+  - {fileID: 919132149155446097, guid: f948982bd4759ae4e8d14187022c19df, type: 3}
+  - {fileID: 919132149155446097, guid: 4f7067dc5c1a57348aa7aa0b0379a6c3, type: 3}
+  - {fileID: 919132149155446097, guid: ac164149fef3b0e4982a2957cfccc11c, type: 3}

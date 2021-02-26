@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e048d59b644629046a556c06d69eb980, type: 3}
+  m_Name: TerrorDrone
+  m_EditorClassIdentifier: 
+  id: 2
+  cardName: Terror Drone
+  cardType: 0
+  targetType:
+    self: 0
+    enemy: 0
+    block: 0
+    empty: 1
+  image: {fileID: 21300000, guid: abaeff7d77af821478c26b21ea378628, type: 3}
+  description: 'Deploy several terror drones to infiltrate enemies
+
+'
+  icon: {fileID: 21300000, guid: 7061479c09e8b5e40849f77d4f1c24dc, type: 3}
+  iconNumber: 0
+  apCost: 40
+  damage:
+    show: 0
+    number: 0
+  armor:
+    show: 0
+    number: 0
+  ability:
+    show: 0
+    number: 0
+  showEffectRange: 1
+  effectRange: 3
+  sightBlock: 0
+  buff:
+    type: 10
+    duration: 2
