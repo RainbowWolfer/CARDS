@@ -339,7 +339,7 @@ namespace CARDS {
 					if(Input.GetMouseButtonDown(0) && mouseInPoint) {
 						var t = Instantiate(playerTankPrefab).GetComponent<Tank>();
 						t.transform.position = new Vector3(v.x, 0, v.y) - Grid.Offset<Vector3>();
-						t.Initialize(v, Direction.DX, 100);
+						t.Initialize(v, Direction.DX, 1000);
 						t.gameObject.GetComponent<Player>().tank = t;
 						Instance.activeObjects.Add(t);
 						UI.Instance.showUpInGameHint = false;

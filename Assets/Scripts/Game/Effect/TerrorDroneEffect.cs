@@ -32,6 +32,7 @@ namespace CARDS {
 		public void Initialize(Vector2Int pos, List<ActiveObject> effectAO) {
 			coroutines = new List<Coroutine>();
 			//smokes = new List<GameObject>();
+			Debug.Log("Effect AO has " + effectAO.Count + " children");
 			foreach(var item in effectAO) {
 				GameObject g = Instantiate(tdPrefab, transform);
 				Vector3 offset = Game.RandomOffset(0.5f, 0, 0.5f);

@@ -16,6 +16,13 @@ namespace CARDS {
 				return false;
 			}
 			CardGeneralFunction(card, coord);
+			Debug.Log(card.name);
+			switch(card.name) {
+				case "DirectFire":
+					break;
+				default:
+					break;
+			}
 			switch(card.id) {
 				case 1:
 					//DirectFire(Game.GetActiveObject(coord));

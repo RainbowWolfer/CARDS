@@ -16,7 +16,6 @@ namespace CARDS {
 		public Image bg;
 		public TextMeshProUGUI titleText;
 
-		[TextArea(10, 20)]
 		public TextMeshProUGUI contentText;
 
 		public float hideTimer;
