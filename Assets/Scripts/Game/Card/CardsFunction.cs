@@ -16,29 +16,23 @@ namespace CARDS {
 				return false;
 			}
 			CardGeneralFunction(card, coord);
-			Debug.Log(card.name);
-			switch(card.name) {
-				case "DirectFire":
-					break;
-				default:
-					break;
-			}
-			switch(card.id) {
-				case 1:
-					//DirectFire(Game.GetActiveObject(coord));
-					break;
-				case 2:
-					TerrorDrone(coord);
-					break;
-				case 3:
-					//ShieldUp(Player.Instance.tank);
-					break;
-				case 4:
-					AddAP(card.ability);
-					break;
-				default:
-					break;
-			}
+			
+			//switch(card.id) {
+			//	case 1:
+			//		//DirectFire(Game.GetActiveObject(coord));
+			//		break;
+			//	case 2:
+			//		TerrorDrone(coord);
+			//		break;
+			//	case 3:
+			//		//ShieldUp(Player.Instance.tank);
+			//		break;
+			//	case 4:
+			//		AddAP(card.ability);
+			//		break;
+			//	default:
+			//		break;
+			//}
 			return true;
 		}
 

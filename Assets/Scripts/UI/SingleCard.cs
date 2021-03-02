@@ -185,7 +185,7 @@ namespace CARDS {
 			} else {
 				bgImage.sprite = card.image;
 			}
-			title.text = card.cardName;
+			title.text = Card.RefillSpace(card.cardName.ToString());
 			description.text = card.description;
 
 			numberText.text = card.GetNumber().number.ToString();

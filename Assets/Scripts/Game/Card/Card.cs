@@ -6,10 +6,15 @@ using System.Threading.Tasks;
 using UnityEngine;
 
 namespace CARDS {
+	public enum CardsName {
+		ArtilleryStrike, DirectFire, EmergencyDefence, FieldReport, InfiltrationAmplified, MedicalSupport, MirrorShield, OffmapSmoke, PiercingShot, Predict, RadioIntercept, Restart, SelfMaintenance, ShieldUp, ShootAndRun, SnapShot, TakeAim, TaticalReload, TerrorDrone,
+	}
+
 	[CreateAssetMenu(fileName = "Card Name", menuName = "Cards/New Card Properties")]
 	public class Card: ScriptableObject {
-		public uint id;
-		public string cardName;
+		//public uint id;
+		public CardsName cardName;
+		//public string cardName;
 		public CardType cardType;
 		public TargetType targetType;
 		public Sprite image;
@@ -36,6 +41,19 @@ namespace CARDS {
 		public Buff buff;
 		public State state;
 		//public int 
+
+
+		public static string RefillSpace(string str) {
+			for(int i = 1; i < str.Length; i++) {
+				char c1 = str[i];
+				char c2 = 'a';
+				if(c1 < c2) {
+					str = str.Insert(i, " ");
+					i++;
+				}
+			}
+			return str;
+		}
 	}
 	public enum CardType {
 		Ability, Range, Close

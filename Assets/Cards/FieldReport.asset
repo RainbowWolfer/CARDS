@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e048d59b644629046a556c06d69eb980, type: 3}
   m_Name: FieldReport
   m_EditorClassIdentifier: 
-  id: 0
-  cardName: Field Report
+  cardName: 3
   cardType: 0
   targetType:
     self: 1
