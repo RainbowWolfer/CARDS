@@ -27,6 +27,7 @@ namespace CARDS {
 		public int moveSpeed;
 		public int basicDamage;
 
+		public BuffType[] accectBuffs = Buff.ALLBUFFS;
 		public Buff buff;
 		public State state;
 		public EnemyType enemyType;
@@ -60,6 +61,9 @@ namespace CARDS {
 			} else {
 				UI.Instance.plateUI.AddNewStatebar(this);
 			}
+		}
+		public void BuffAction() {
+			buff.Function(this);
 		}
 		public void TurnEndCalculation() {
 			//foreach(Buff b in buffs) {
@@ -107,12 +111,23 @@ namespace CARDS {
 			}
 		}
 
-		public void ReplaceBuff(Buff buff) {
+		public void AddBuff(BuffType type, int duration) {
+			AddBuff(new Buff(type, duration));
+		}
+		public void AddBuff(Buff buff) {
 			//this.buffs = Game.Combine<Buff>(this.buffs, buffs);
-			this.buff = buff;
+			if(buff.type == this.buff.type) {
+				this.buff.duration += buff.duration;
+			} else {
+				this.buff = buff;
+			}
+		}
+		public void AddHealth(int heath) {
+			this.health = Mathf.Clamp(this.health += health, 0, maxHealth);
 		}
 		public void AddArmor(int armor) {
 			this.armor += armor;
+			//clamp to the max health
 		}
 		public virtual void TakeDamage(int damage, DamageType type = DamageType.Normal) {//source?
 			if(damage <= 0) {

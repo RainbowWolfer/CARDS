@@ -11,28 +11,32 @@ using Random = UnityEngine.Random;
 namespace CARDS {
 	public class TerrorDroneEffect: Effect {
 		private List<Coroutine> coroutines;
-		[SerializeField]
-		private bool finished;
+		private List<ActiveObject> aos;
 
 		public GameObject tdPrefab;
 		public GameObject smokePrefab;
 
 		//private List<GameObject> smokes;
 		protected override void Start() {
-			base.Start();
-			finished = false;
+			base.Start(); ;
 		}
 		protected override void Update() {
 			base.Update();
-			if(finished) {
+
+			bool b = true;
+			foreach(Coroutine item in coroutines) {
+				b &= item == null;
+			}
+			if(b) {
 				Destroy(this.gameObject);
 			}
 		}
 
 		public void Initialize(Vector2Int pos, List<ActiveObject> effectAO) {
+			this.aos = effectAO;
 			coroutines = new List<Coroutine>();
-			//smokes = new List<GameObject>();
-			Debug.Log("Effect AO has " + effectAO.Count + " children");
+
+			int index = 0;
 			foreach(var item in effectAO) {
 				GameObject g = Instantiate(tdPrefab, transform);
 				Vector3 offset = Game.RandomOffset(0.5f, 0, 0.5f);
@@ -40,15 +44,13 @@ namespace CARDS {
 
 				GameObject smoke = Instantiate(smokePrefab, transform);
 				smoke.transform.position = g.transform.position;
-				//smokes.Add(smoke);
 
-				coroutines.Add(StartCoroutine(Animation(g, smoke, item.pos - Grid.Offset<Vector2Int>())));
+				coroutines.Add(StartCoroutine(Animation(g, smoke, item.transform, item.pos - Grid.Offset<Vector2Int>(), index++)));
 			}
 		}
 		private readonly float moveSpeed = 2f;
 		private readonly float riseSpeed = 0.5f;
-		private IEnumerator Animation(GameObject go, GameObject smoke, Vector2Int pos) {
-			finished = false;
+		private IEnumerator Animation(GameObject go, GameObject smoke, Transform parent, Vector2Int pos, int index) {
 
 			go.transform.position -= Vector3.up * 0.5f;
 			float rotateSpeed = Random.Range(20, 40);
@@ -68,8 +70,10 @@ namespace CARDS {
 			}
 			go.transform.position = des;
 			Destroy(go);
-			//Destroy(smoke);
-			finished = true;
+
+			BuffObjectsManager.AddBuffObject(BuffObjectsManager.Instance.sparkle, parent, aos[index].buff, Game.RandomOffset(0.1f, 0, 0.1f) + new Vector3(0, 0.65f, 0));
+
+			coroutines[index] = null;
 		}
 
 	}

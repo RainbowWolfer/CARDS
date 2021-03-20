@@ -340,6 +340,7 @@ namespace CARDS {
 			}
 		}
 		public void EndTurnAction() {
+			Debug.Log("End Turn");
 			if(endTurnActionCoroutine == null) {
 				endTurnActionCoroutine = StartCoroutine(EndTurnActionAsync());
 			}

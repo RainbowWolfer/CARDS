@@ -37,7 +37,4 @@ MonoBehaviour:
   showEffectRange: 0
   effectRange: 0
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

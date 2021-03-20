@@ -15,10 +15,10 @@ MonoBehaviour:
   cardName: 7
   cardType: 0
   targetType:
-    self: 0
-    enemy: 0
-    block: 0
-    empty: 0
+    self: 1
+    enemy: 1
+    block: 1
+    empty: 1
   image: {fileID: 0}
   description: Coordinate nearby mortal teams to fire several smoke barrage to cover
     friendly. Gain (Smoke) Buff
@@ -34,10 +34,7 @@ MonoBehaviour:
   ability:
     show: 0
     number: 0
-  showEffectRange: 0
-  effectRange: 0
+  showEffectRange: 1
+  effectRange: 2
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

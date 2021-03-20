@@ -451,8 +451,8 @@ MonoBehaviour:
   range: 0
   moveSpeed: 0
   basicDamage: 0
+  accectBuffs: 
   buff:
-    accectBuffs: 0700000006000000
     type: 0
     duration: 0
   enemyType: 0

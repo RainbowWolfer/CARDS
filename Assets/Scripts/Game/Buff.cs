@@ -9,7 +9,6 @@ using UnityEngine;
 namespace CARDS {
 	[Serializable]
 	public class Buff {
-		public BuffType[] accectBuffs;
 		public BuffType type;
 		public int duration;
 
@@ -48,6 +47,7 @@ namespace CARDS {
 					throw new Exception(type.ToString());
 			}
 			duration--;
+			Debug.Log(GetHashCode() + " : " + duration);
 		}
 		public static readonly BuffType[] ALLBUFFS = { BuffType.AllIn, BuffType.ArmorPiercing, BuffType.Blind, BuffType.Fragile, BuffType.Immunity, BuffType.Infected, BuffType.Mark, BuffType.OnFire, BuffType.RadioIntercept, BuffType.SmokeCovered };
 	}

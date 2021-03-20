@@ -45,7 +45,8 @@ namespace CARDS {
 		public Tank playerTankPrefab;
 
 		public GameObject prefab_TerrorDroneGroup;
-
+		public GameObject prefab_OffmapSmokeGroup;
+		public GameObject prefab_MedicalSupportGroup;
 
 		public Indicator indicator;
 
@@ -113,8 +114,7 @@ namespace CARDS {
 			BuildLevel(level, false);
 			UI.Instance.popupMessage.Play("Deploy Section", 2.5f);
 			UI.Instance.showUpInGameHint = true;
-			UI.Instance.inGameHintSection.ShowHintText();
-			UI.Instance.inGameHintSection.showBackButton = false;
+			UI.Instance.inGameHintSection.generalSection.ShowNormalText();
 			UI.Instance.missionListManager.height = 0;
 			UI.Instance.missionListManager.Clear();
 			info = new GameInfo(Time.time);
@@ -154,7 +154,7 @@ namespace CARDS {
 		}
 		public static void BuffAction() {
 			for(int i = 0; i < Instance.activeObjects.Count; i++) {
-				Instance.activeObjects[i].buff?.Function(Instance.activeObjects[i]);
+				Instance.activeObjects[i].BuffAction();
 			}
 		}
 		public static void ProceedActions() {
@@ -231,6 +231,7 @@ namespace CARDS {
 						ao = Instantiate(go, Instance.plateParent).GetComponent<ActiveObject>();
 					}
 					ao.Initialize(new Vector2Int(x, y), RandomDirection(), aop.health);
+					ao.name = "Enemy Tank" + RandomString(5);
 					Instance.activeObjects.Add(ao);
 					ic = ao.GetComponent<IConnectable>();
 				} else {
@@ -341,6 +342,7 @@ namespace CARDS {
 						t.transform.position = new Vector3(v.x, 0, v.y) - Grid.Offset<Vector3>();
 						t.Initialize(v, Direction.DX, 1000);
 						t.gameObject.GetComponent<Player>().tank = t;
+						t.name = "Player Tank";
 						Instance.activeObjects.Add(t);
 						UI.Instance.showUpInGameHint = false;
 						deployMission.finished = true;

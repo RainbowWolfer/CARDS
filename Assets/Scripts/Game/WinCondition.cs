@@ -21,7 +21,7 @@ namespace CARDS {
 				Game.Instance.sceneSetting.LookAt(Player.lastKnownPosition);
 
 				UI.Instance.showUpInGameHint = true;
-				UI.Instance.inGameHintSection.ShowWinConditionText(UI.WINCONDITION_LOSE_NOHEALTH);
+				UI.Instance.inGameHintSection.generalSection.ShowWinConditionText(UI.WINCONDITION_LOSE_NOHEALTH);
 				UI.Instance.plateUI.HideAll();
 
 				/*float time =*/
@@ -72,7 +72,7 @@ namespace CARDS {
 				SceneSettingContoller.Instance.LookAt(Player.lastKnownPosition);
 
 				UI.Instance.showUpInGameHint = true;
-				UI.Instance.inGameHintSection.ShowWinConditionText(UI.WINCONDITION_WIN_EVACUATED);
+				UI.Instance.inGameHintSection.generalSection.ShowWinConditionText(UI.WINCONDITION_WIN_EVACUATED);
 				UI.Instance.plateUI.HideAll();
 
 				/*float time = */

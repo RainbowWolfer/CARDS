@@ -12,7 +12,7 @@ namespace CARDS.Editors {
 		public override void OnInspectorGUI() {
 			var ao = target as ActiveObject;
 			if(GUILayout.Button("Assign All Accecpt Buffs")){
-				ao.buff.accectBuffs = Buff.ALLBUFFS;
+				ao.accectBuffs = Buff.ALLBUFFS;
 			}
 
 			base.OnInspectorGUI();

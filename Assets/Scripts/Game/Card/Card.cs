@@ -38,18 +38,18 @@ namespace CARDS {
 		public int effectRange;
 		public bool sightBlock;
 
-		public Buff buff;
-		public State state;
+		//public Buff buff;
+		//public State state;
 		//public int 
 
+		#region Instance Properties
+		public bool upgraded;
+		#endregion
 
 		public static string RefillSpace(string str) {
 			for(int i = 1; i < str.Length; i++) {
-				char c1 = str[i];
-				char c2 = 'a';
-				if(c1 < c2) {
-					str = str.Insert(i, " ");
-					i++;
+				if(str[i] < 'a') {
+					str = str.Insert(i++, " ");
 				}
 			}
 			return str;

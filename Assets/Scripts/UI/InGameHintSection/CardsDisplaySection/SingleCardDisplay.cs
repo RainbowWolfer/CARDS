@@ -7,8 +7,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace CARDS {
+namespace CARDS.UserInterface.InGameHint {
 	public class SingleCardDisplay: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
+		public RectTransform rectTransform => transform as RectTransform;
 		public bool isMouseOn;
 		public Action onClick;
 

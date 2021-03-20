@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CARDS.UserInterface.InGameHint;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,7 +53,7 @@ namespace CARDS {
 
 		private void Awake() {
 			Instance = this;
-			if(!Application.isEditor || true) {
+			if(!Application.isEditor) {
 				GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 			}
 			fpsTimer = new Timer();
@@ -67,12 +68,12 @@ namespace CARDS {
 			};
 
 			leftCSD.onClick += () => {
-				inGameHintSection.ShowCardDisplayer("Unused Cards Pool", CardsManager.Instance.playerUnusedCards);
+				//inGameHintSection.ShowCardDisplayer("Unused Cards Pool", CardsManager.Instance.playerUnusedCards);
+				inGameHintSection.ShowCardDisplayer("Unused Cards Pool", Game.Instance.defaultCardList.cards);
 
 			};
 			rightCSD.onClick += () => {
 				inGameHintSection.ShowCardDisplayer("Used Cards Pool", CardsManager.Instance.playerUsedCards);
-
 			};
 		}
 		private void Update() {
@@ -137,15 +138,7 @@ namespace CARDS {
 
 		public Coroutine coroutine_BS;
 		public void ShowBattleSummary(Coroutine wait) {
-			if(coroutine_BS == null) {
-				coroutine_BS = StartCoroutine(ShowBattleSummaryAsync(wait));
-			}
-		}
-		private IEnumerator ShowBattleSummaryAsync(Coroutine wait) {
-			yield return wait;
-			inGameHintSection.LoadBattleSummary();
-			missionListManager.height = -300;
-			coroutine_BS = null;
+			inGameHintSection.battleSection.Enable(wait);
 		}
 
 		public void SetHalfContentText(string str) {
