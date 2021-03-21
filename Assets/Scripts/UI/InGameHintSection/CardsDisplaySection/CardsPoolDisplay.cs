@@ -8,12 +8,16 @@ using UnityEngine;
 namespace CARDS.UserInterface.InGameHint {
 	/// <summary> Layout </summary>
 	public class CardsPoolDisplay: MonoBehaviour {
+		public CardsDisplaySection section;
 		public RectTransform rectTransform => transform as RectTransform;
-		[SerializeField]
-		private List<SingleCardDisplay> cards;
+
+		public List<SingleCardDisplay> cards;
+
+		public RectTransform parent;
 
 		public void AddCard(SingleCardDisplay card) {
 			cards.Add(card);
+			card.transform.SetParent(parent);
 			UpdateLayout();
 		}
 		public void RemoveCard(SingleCardDisplay card) {
@@ -25,6 +29,15 @@ namespace CARDS.UserInterface.InGameHint {
 			UpdateLayout();
 		}
 
+		public float scorllSpeed = 500;
+		public float y = -170;
+		private Vector2 cv;
+		private void Update() {
+			float scroll = Input.GetAxis("Mouse ScrollWheel") * scorllSpeed;
+			//Debug.Log((section.cards.Count / PerRow));
+			y = Mathf.Clamp(y -= scroll, 0, (section.cards.Count / PerRow) * (H + gap));
+			parent.anchoredPosition = Vector2.SmoothDamp(parent.anchoredPosition, new Vector2(0, y), ref cv, 0.3f);
+		}
 		private void OnValidate() {
 			UpdateLayout();
 		}
@@ -34,24 +47,21 @@ namespace CARDS.UserInterface.InGameHint {
 		private int TotalWidth => Screen.currentResolution.width - (int)offset.x;
 		private const int W = 270;
 		private const int H = 375;
+		private int PerRow => TotalWidth / (W + gap) + 1;
 
 		private void UpdateLayout() {
-			//Debug.Log("Start Layout\n");
-			int perRow = TotalWidth / (W + gap) + 1;
-			//Debug.Log(perRow);
-			for(int i = 0; i < cards.Count; i++) {
-				RectTransform rt = cards[i].rectTransform;
-				int row = i * (W /*+ gap*/) / (TotalWidth - gap * (perRow - 1));
-				//Debug.Log(row + " : " + i + " : " + (W + gap) + " : " + TotalWidth);
+			int curRow = 0;
+			int curCol = 0;
+			foreach(SingleCardDisplay item in cards) {
+				RectTransform rt = item.rectTransform;
+				rt.anchoredPosition = new Vector2(curCol * (W + gap), -curRow * (H + gap)) + offset;
+				curCol++;
+				if(curCol > PerRow - 1) {
+					curCol = 0;
+					curRow++;
+				}
 
-				rt.anchoredPosition = new Vector2((i - row * perRow) * (W + gap), -row * (H + gap)) + offset;
-
-				//int ix = 0;
-				//int y;
-
-				//rt.anchoredPosition = new Vector2(ix * (W + gap), 0);
 			}
-
 		}
 	}
 }
