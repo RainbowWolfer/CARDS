@@ -20,8 +20,8 @@ MonoBehaviour:
     block: 0
     empty: 0
   image: {fileID: 0}
-  description: Analysis battlefield and report to the HQ. Each enemy that has buff
-    draws an additional card to your hand.
+  description: "Analysis battlefield and report to the HQ. \nEach enemy that has
+    buff draws an additional card to your hand."
   icon: {fileID: 0}
   iconNumber: 0
   apCost: 0
@@ -37,7 +37,4 @@ MonoBehaviour:
   showEffectRange: 0
   effectRange: 0
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

@@ -53,7 +53,7 @@ namespace CARDS {
 
 		private void Awake() {
 			Instance = this;
-			if(!Application.isEditor) {
+			if(!Application.isEditor || true) {
 				GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
 			}
 			fpsTimer = new Timer();
@@ -68,12 +68,21 @@ namespace CARDS {
 			};
 
 			leftCSD.onClick += () => {
-				//inGameHintSection.ShowCardDisplayer("Unused Cards Pool", CardsManager.Instance.playerUnusedCards);
-				inGameHintSection.ShowCardDisplayer("Unused Cards Pool", Game.Instance.defaultCardList.cards);
+				var c = CardsManager.Instance.playerUnusedCards;
+				if(c.Count > 0) {
+					inGameHintSection.ShowCardDisplayer("Unused Cards Pool", c);
+				} else {
+					Debug.LogError("Animation Required");
+				}
 
 			};
 			rightCSD.onClick += () => {
-				inGameHintSection.ShowCardDisplayer("Used Cards Pool", CardsManager.Instance.playerUsedCards);
+				var c = CardsManager.Instance.playerUsedCards;
+				if(c.Count > 0) {
+					inGameHintSection.ShowCardDisplayer("Used Cards Pool", c);
+				} else {
+					Debug.LogError("Animation Required");
+				}
 			};
 		}
 		private void Update() {

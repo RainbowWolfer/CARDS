@@ -20,10 +20,8 @@ MonoBehaviour:
     block: 0
     empty: 1
   image: {fileID: 21300000, guid: abaeff7d77af821478c26b21ea378628, type: 3}
-  description: 'Deploy several terror drones to infiltrate enemies. Each Enemies
-    Gain 3 (Infilrated)
-
-'
+  description: "Deploy several terror drones to infiltrate enemies. \nEach Enemies
+    Gain 3 (Infilrated)\n"
   icon: {fileID: 21300000, guid: 7061479c09e8b5e40849f77d4f1c24dc, type: 3}
   iconNumber: 0
   apCost: 40
@@ -39,7 +37,4 @@ MonoBehaviour:
   showEffectRange: 1
   effectRange: 3
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 10
-    duration: 2
+  upgraded: 0

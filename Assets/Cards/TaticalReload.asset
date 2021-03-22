@@ -20,7 +20,10 @@ MonoBehaviour:
     block: 0
     empty: 0
   image: {fileID: 0}
-  description: Refuel 40 AP Cost
+  description: 'Reloading is also an important thing to master on the battlefield.
+
+    Refuel
+    40 AP Cost.'
   icon: {fileID: 21300000, guid: 7061479c09e8b5e40849f77d4f1c24dc, type: 3}
   iconNumber: 40
   apCost: 0
@@ -36,7 +39,4 @@ MonoBehaviour:
   showEffectRange: 0
   effectRange: 0
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

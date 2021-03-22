@@ -29,6 +29,7 @@ namespace CARDS.UserInterface.InGameHint {
 		public TextMeshProUGUI apCostText;
 
 		public void Initialize(Card card) {
+			this.card = card;
 			if(card == null) {
 				bgImage.sprite = null;
 				bgImage.color = new Color(0.3f, 0.3f, 0.3f);
@@ -46,7 +47,7 @@ namespace CARDS.UserInterface.InGameHint {
 			}
 			title.text = Card.RefillSpace(card.cardName.ToString());
 
-			numberText.text = card.GetNumber().number.ToString();
+			numberText.text = card.showNumber.ToString();
 			icon.sprite = card.icon;
 
 			apCostText.text = card.apCost.ToString();

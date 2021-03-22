@@ -188,7 +188,7 @@ namespace CARDS {
 			title.text = Card.RefillSpace(card.cardName.ToString());
 			description.text = card.description;
 
-			numberText.text = card.GetNumber().number.ToString();
+			numberText.text = card.showNumber.ToString();
 			icon.sprite = card.icon;
 
 			//string effectPlace = "";

@@ -20,8 +20,8 @@ MonoBehaviour:
     block: 1
     empty: 1
   image: {fileID: 0}
-  description: Effect All. Double (Infiltrated) Buff Duration And Cause 5 Damage
-    To Those Who Have This Buff.
+  description: "Effect All. \nDouble (Infiltrated) Buff Duration And Cause 5 Damage
+    To Those Who Have This Buff."
   icon: {fileID: 0}
   iconNumber: 0
   apCost: 50
@@ -37,7 +37,4 @@ MonoBehaviour:
   showEffectRange: 1
   effectRange: 999
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

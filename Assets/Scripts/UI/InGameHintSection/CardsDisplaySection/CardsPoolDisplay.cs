@@ -36,7 +36,7 @@ namespace CARDS.UserInterface.InGameHint {
 			float scroll = Input.GetAxis("Mouse ScrollWheel") * scorllSpeed;
 			//Debug.Log((section.cards.Count / PerRow));
 			y = Mathf.Clamp(y -= scroll, 0, (section.cards.Count / PerRow) * (H + gap));
-			parent.anchoredPosition = Vector2.SmoothDamp(parent.anchoredPosition, new Vector2(0, y), ref cv, 0.3f);
+			parent.anchoredPosition = Vector2.SmoothDamp(parent.anchoredPosition, new Vector2(0, y), ref cv, 0.15f);
 		}
 		private void OnValidate() {
 			UpdateLayout();

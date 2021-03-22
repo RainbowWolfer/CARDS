@@ -20,8 +20,9 @@ MonoBehaviour:
     block: 0
     empty: 0
   image: {fileID: 0}
-  description: Instead of rapid firing, crews take a bit of more attention into aiming
-    the critical spot of enemies. Next Attack Cause 2X Damage. Also ignore miss.
+  description: "Instead of rapid firing, crews take a bit of more attention into
+    aiming the critical spot of enemies. \nNext Attack Cause 2X Damage. Also ignore
+    miss."
   icon: {fileID: 0}
   iconNumber: 0
   apCost: 0
@@ -37,7 +38,4 @@ MonoBehaviour:
   showEffectRange: 0
   effectRange: 0
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

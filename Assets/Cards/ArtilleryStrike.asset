@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e048d59b644629046a556c06d69eb980, type: 3}
   m_Name: ArtilleryStrike
   m_EditorClassIdentifier: 
-  id: 0
-  _cardName 0
-  cardName: Artillery Strike
+  cardName: 0
   cardType: 0
   targetType:
     self: 1
@@ -22,8 +20,8 @@ MonoBehaviour:
     block: 1
     empty: 1
   image: {fileID: 0}
-  description: 'Call in a 305mm devastating artillery round destorying a small area.
-    Watct out for Friendly Fire! '
+  description: "Call in a 305mm devastating artillery round destorying a small area.
+    Watct out for Friendly Fire! \nCause 50 Damage to 3x3 Grid."
   icon: {fileID: 0}
   iconNumber: 0
   apCost: 90
@@ -39,7 +37,4 @@ MonoBehaviour:
   showEffectRange: 1
   effectRange: 1
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

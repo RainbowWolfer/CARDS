@@ -20,7 +20,9 @@ MonoBehaviour:
     block: 0
     empty: 0
   image: {fileID: 21300000, guid: c2a3fb9a96465de409e56208547c85e8, type: 3}
-  description: JUST FIRE A LOAD. Cause 15 Damage.
+  description: 'Regular Load and Fire Training Would Do This Well
+
+    Cause 15 Damage.'
   icon: {fileID: 21300000, guid: 6eeffe021ace63946838cd3297183afd, type: 3}
   iconNumber: 0
   apCost: 20
@@ -36,7 +38,4 @@ MonoBehaviour:
   showEffectRange: 0
   effectRange: 0
   sightBlock: 0
-  buff:
-    accectBuffs: 
-    type: 0
-    duration: 0
+  upgraded: 0

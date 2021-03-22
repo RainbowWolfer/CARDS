@@ -12,39 +12,47 @@ namespace CARDS {
 
 	[CreateAssetMenu(fileName = "Card Name", menuName = "Cards/New Card Properties")]
 	public class Card: ScriptableObject {
-		//public uint id;
 		public CardsName cardName;
-		//public string cardName;
 		public CardType cardType;
 		public TargetType targetType;
 		public Sprite image;
 		public Color? defaultColor;
-		[TextArea()]
+		[TextArea(4, 10)]
 		public string description;
 
 		public Sprite icon;//30x30
 		public int iconNumber;
 		public int apCost;
 
-		public NumberType[] GetAllTypes() => new NumberType[] { damage, armor, ability };
+		//public NumberType[] GetAllTypes() => new NumberType[] { damage, armor, ability };
 
-		public NumberType GetNumber() => GetAllTypes().ToList().Find((t) => t.show);
-
-		public NumberType damage;
-		public NumberType armor;
-		public NumberType ability;
-
-		public bool showEffectRange;
+		//public NumberType GetNumber() => GetAllTypes().ToList().Find((t) => t.show);
+		[Space(10)]
+		public bool upgradable;
+		[Header("Normal")]
+		public int damage;
+		public int armor;
+		public int ability;
 		public int effectRange;
+		[Header("Upgraded")]
+		[Space(10)]
+		public int damage_u;
+		public int armor_u;
+		public int ability_u;
+		public int effectRange_u;
+
+		[Space(10)]
+		public int showNumber;
+		public bool showEffectRange;
 		public bool sightBlock;
 
 		//public Buff buff;
 		//public State state;
 		//public int 
 
-		#region Instance Properties
+		[Header("Instance Properties")]
+		[Space(10)]
 		public bool upgraded;
-		#endregion
 
 		public static string RefillSpace(string str) {
 			for(int i = 1; i < str.Length; i++) {
@@ -72,12 +80,12 @@ namespace CARDS {
 			this.empty = empty;
 		}
 	}
-	[Serializable]
-	public struct NumberType {
-		public bool show;
-		public int number;
+	//[Serializable]
+	//public struct NumberType {
+	//	public bool show;
+	//	public int number;
 
-		public static implicit operator int(NumberType t) => t.number;
-		public static explicit operator NumberType(int i) => new NumberType() { number = i };
-	}
+	//	public static implicit operator int(NumberType t) => t.number;
+	//	public static explicit operator NumberType(int i) => new NumberType() { number = i };
+	//}
 }
