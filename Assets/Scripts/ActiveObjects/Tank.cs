@@ -58,8 +58,28 @@ namespace CARDS {
 				throw new Exception(v + " : | Wrong Direction");
 			}
 		}
+
 		public static int GetDirectionAngle(Direction d) {
-			return 1;
+			switch(d) {
+				case Direction.X:
+					return 180;
+				case Direction.DX:
+					return 0;
+				case Direction.Y:
+					return 90;
+				case Direction.DY:
+					return 270;
+				case Direction.DXDY:
+					return 315;
+				case Direction.YDX:
+					return 45;
+				case Direction.XDY:
+					return 225;
+				case Direction.XY:
+					return 135;
+				default:
+					throw new Exception("Direction not found");
+			}
 		}
 	}
 }

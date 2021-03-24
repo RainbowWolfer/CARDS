@@ -119,6 +119,10 @@ namespace CARDS {
 			UI.Instance.missionListManager.Clear();
 			info = new GameInfo(Time.time);
 			Instance.StartCoroutine(WaitForDeployAsync(UI.Instance.popupMessage.GetCoroutine()));
+
+			foreach(Card c in Instance.defaultCardList.cards) {
+				c.upgraded = false;
+			}
 		}
 		private static IEnumerator WaitForDeployAsync(Coroutine coroutine) {
 			Instance.IsSelectingDeploySection = true;
