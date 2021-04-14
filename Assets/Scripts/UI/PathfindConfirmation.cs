@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class PathfindConfirmation: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
 		public GameObject parent;
 		public Image bg;

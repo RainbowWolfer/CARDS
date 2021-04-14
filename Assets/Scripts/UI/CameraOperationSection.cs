@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class CameraOperationSection: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
 		public CameraOperationButton left;
 		public CameraOperationButton up;

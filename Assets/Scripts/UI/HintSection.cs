@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class HintSection: MonoBehaviour {
 		public static HintSection Instance;
 		public CanvasGroup canvasParent;

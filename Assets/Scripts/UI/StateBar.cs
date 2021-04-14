@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public abstract class StateBar: MonoBehaviour {
 		public PlateUI plateUI;
 		public ActiveObject ao;

@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using static CARDS.ObjectInfoSubSection;
+using static CARDS.UserInterface.ObjectInfoSubSection;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class ObjectInformation: DescriptionInformation {
 		public ObjectInfoSubSection section1;//NAME
 		public ObjectInfoSubSection section2;//BUFF

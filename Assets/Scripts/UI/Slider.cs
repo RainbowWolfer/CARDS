@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class Slider: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IEndDragHandler, IDragHandler {
 		public RectTransform rectTransform => transform as RectTransform;
 

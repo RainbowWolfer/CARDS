@@ -8,6 +8,7 @@ using UnityEngine;
 using TMPro;
 using Random = UnityEngine.Random;
 using UnityEngine.UI;
+using CARDS.UserInterface;
 
 namespace CARDS {
 	public class CardsManager: MonoBehaviour {

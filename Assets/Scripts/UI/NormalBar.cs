@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class NormalBar: StateBar {
 		public bool isPlayer;
 

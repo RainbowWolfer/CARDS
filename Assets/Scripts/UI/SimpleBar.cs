@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class SimpleBar: StateBar {
 		public Image circle;
 		public TextMeshProUGUI healthText;

@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class HintSelector: MonoBehaviour {
 		[Space]
 		public string title;

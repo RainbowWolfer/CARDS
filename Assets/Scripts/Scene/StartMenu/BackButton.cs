@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CARDS.UserInterface;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -37,6 +38,7 @@ namespace CARDS.Scene {
 									startMenu.titleShow = true;
 									startMenu.showBackButton = false;
 									Game.Instance.sceneSetting.SetMenuCurrent();
+									SceneSettingContoller.ResetPivot();
 								} else {
 									UI.Instance.popupMessage.Play("Please Fix Current Level Error", 2f, 0.1f, 2);
 								}

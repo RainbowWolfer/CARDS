@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class CardsSideDeck: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
 		public Action onClick;
 		public bool isMouseOn;

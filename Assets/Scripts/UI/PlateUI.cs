@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using CARDS.UserInterface;
 
 namespace CARDS {
 	public class PlateUI: MonoBehaviour {
@@ -27,6 +28,12 @@ namespace CARDS {
 			foreach(StateBar item in stateBars) {
 				item.gameObject.SetActive(false);
 			}
+		}
+		public void DestoryAll() {
+			foreach(StateBar item in stateBars) {
+				Destroy(item.gameObject);
+			}
+			stateBars.Clear();
 		}
 
 		public void AddNewStatebar(ActiveObject ao) {

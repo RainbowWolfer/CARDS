@@ -11,6 +11,8 @@ namespace CARDS {
 
 		public GameObject[] all;
 
+		public GameObject[] symbols;
+
 		private void Awake() {
 			Instance = this;
 		}
@@ -88,6 +90,8 @@ namespace CARDS {
 				case 'Y': return Instance.all[34];
 				case 'z': return Instance.all[35];
 				case 'Z': return Instance.all[35];
+
+				case ':': return Instance.symbols[0];
 
 				case ' ': return null;
 				default:

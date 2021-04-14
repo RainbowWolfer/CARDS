@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using static CARDS.ObjectInfoSubSection;
+using static CARDS.UserInterface.ObjectInfoSubSection;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	/// <summary>
 	/// Used for ActiveObject With Plate
 	/// </summary>

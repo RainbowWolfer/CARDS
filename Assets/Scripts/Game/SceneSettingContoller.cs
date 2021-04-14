@@ -1,4 +1,5 @@
 ﻿using CARDS.Scene;
+using CARDS.UserInterface;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -28,9 +29,12 @@ namespace CARDS {
 		public StartMenu startMenu;
 		public LevelEditor levelEditor;
 
+		public InGameMenu inGameMenu;
+
 		public SceneSettings s_Menu;
 		public SceneSettings s_InGame;
 		public SceneSettings s_Editor;
+		public SceneSettings s_InGameMenu;
 
 		public SceneSettings current { get; private set; }
 
@@ -39,6 +43,7 @@ namespace CARDS {
 		public bool IsMenu => current == s_Menu;
 		public bool IsInGame => current == s_InGame;
 		public bool IsEditor => current == s_Editor;
+		public bool IsInGameMenu => current == s_InGameMenu;
 
 		private void Start() {
 			SetMenuCurrent();
@@ -160,6 +165,7 @@ namespace CARDS {
 			//index = 1;
 			levelEditor.Active(false);
 			startMenu.Active(true);
+			inGameMenu.Active(false);
 			startMenu.backButton.gameObject.SetActive(true);
 		}
 		public void SetInGameCurrent() {
@@ -167,6 +173,7 @@ namespace CARDS {
 			//index = 2;
 			levelEditor.Active(false);
 			startMenu.Active(false);
+			inGameMenu.Active(true);
 			startMenu.backButton.gameObject.SetActive(false);
 		}
 		public void SetEditorCurrent() {
@@ -174,12 +181,20 @@ namespace CARDS {
 			//index = 3;
 			levelEditor.Active(true);
 			startMenu.Active(false);
+			inGameMenu.Active(false);
 			startMenu.backButton.gameObject.SetActive(true);
+		}
+		public void SetInGameMenuCurrent() {
+			current = s_InGameMenu;
+			//levelEditor.Active(false);
+			//startMenu.Active(false);
+			//inGameMenu.Active(true);
+			//startMenu.backButton.gameObject.SetActive(false);
 		}
 
 		public void Set(SceneSettings ss) {
-			ss.cameraPosition = mainCamera.transform.position;
-			ss.cameraRotation = mainCamera.transform.eulerAngles;
+			ss.cameraPosition = mainCamera.transform.localPosition;
+			ss.cameraRotation = mainCamera.transform.localEulerAngles;
 			ss.cameraSize = mainCamera.orthographicSize;
 
 			ss.sunRotation = sun.eulerAngles;

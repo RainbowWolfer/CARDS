@@ -30,13 +30,7 @@ namespace CARDS.UserInterface.InGameHint {
 			ShowBackButton = false;
 
 			backButton.onClicked += () => {
-				Game.ClearLevel();
-				Game.Instance.sceneSetting.freeCamera = false;
-				Game.Instance.sceneSetting.SetMenuCurrent();
-
-				CardsManager.Instance.ClearCards();
-
-				StartMenu.Instance.Initialize();
+				Game.BackToMainMenu();
 				ShowBackButton = false;
 				Disable();
 			};

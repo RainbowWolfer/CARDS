@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class LevelDeleteSubSelection: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler {
 		public bool isMouseOn;
 		public Action onClicked;

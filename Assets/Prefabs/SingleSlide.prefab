@@ -51,8 +51,17 @@ MonoBehaviour:
   title: 
   presentLevel:
     name: 
+    lastModifiedTime:
+      year: 0
+      month: 0
+      day: 0
+      hour: 0
+      minute: 0
     plates: []
   lettersGos: []
+  colObj: {fileID: 3767631384273021134}
+  free: 0
+  pos: {x: 0, y: 0, z: 0}
 --- !u!114 &3767631384273021134
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class DescriptionInformation: MonoBehaviour {
 		public ActiveObject current;
 

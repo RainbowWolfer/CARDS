@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class CameraOperationButton: MonoBehaviour, IPointerExitHandler, IPointerEnterHandler, IPointerDownHandler, IPointerUpHandler {
 		public Image image;
 		public Shadow shadow;

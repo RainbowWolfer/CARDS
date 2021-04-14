@@ -10,6 +10,8 @@ namespace CARDS.Scene {
 	public class StartGame: Page {
 		public SectionType current;
 
+		public List<Level> levels => Game.Instance.levels;
+
 		public Material textMaterial;
 		public Coroutine swapCoroutine;
 
@@ -50,6 +52,7 @@ namespace CARDS.Scene {
 		public List<SingleSlide> slides;
 		public Transform[] customs => new Transform[] { up.transform, down.transform };
 		#endregion
+
 		protected override void Awake() {
 			base.Awake();
 			SetUnderLine();
@@ -81,23 +84,73 @@ namespace CARDS.Scene {
 			cube23.clickedAction += () => {
 
 			};
+
+			up.clickedAction += () => {
+				/// check levels
+				int index = levels.FindIndex((l) => l == slides[3].presentLevel);
+				Debug.Log(index);
+				if(index > levels.Count - 1 || index == -1) {
+					return;
+				}
+
+				if(levels.Count > 4) {
+					slides[0].FadeOut();
+					for(int i = 1; i < 4; i++) {//123
+						slides[i].MoveUp();
+					}
+					slides[0] = slides[1];
+					slides[1] = slides[2];
+					slides[2] = slides[3];
+					SingleSlide ss = NewSlide(null, 3, "");
+					ss.gameObject.SetActive(true);
+					ss.free = true;
+					ss.Initialized();
+					slides[3] = ss;
+				}
+			};
+			down.clickedAction += () => {
+				int index = levels.FindIndex((l) => l == slides[0].presentLevel);
+				Debug.Log(index);
+				if(index < 0 || index == -1) {
+					return;
+				}
+				if(Game.Instance.levels.Count > 4) {
+					slides[3].FadeOut();
+					for(int i = 0; i < 3; i++) {//012
+						slides[i].MoveDown();
+					}
+					slides[3] = slides[2];
+					slides[2] = slides[1];
+					slides[1] = slides[0];
+					SingleSlide ss = NewSlide(null, 0, "");
+					ss.gameObject.SetActive(true);
+					ss.free = true;
+					ss.Initialized();
+					slides[0] = ss;
+				}
+			};
 		}
 
-		public static void LoadGame(){
+		public static void LoadGame() {
 			if(StartMenu.Instance.swapCoroutine != null) {
 				return;
 			}
+			Level loadLevel = Game.Instance.levels[0];
+
 			StartMenu.Instance.SwapPages(null);
 			StartMenu.Instance.titleShow = false;
 			StartMenu.Instance.showBackButton = false;
 			Game.Instance.sceneSetting.SetInGameCurrent();
-			Game.StartLevel(Game.Instance.levels[0]);
+			//Game.Instance.inGameMenu.ShowLevelInfo(
+			//	"Current Level : \n\t\t" + loadLevel.name + "\nCurrent Mission : \n\t\t"+ loadLevel.winCondition
+			//);
+			Game.StartLevel(loadLevel);
 		}
 
 		public override T[] GetList<T>() {
 			if(typeof(T) == typeof(Transform)) {
 				if(current == SectionType.Custom) {
-					List<Transform> result = new List<Transform>() { underline, start.transform, mission.transform, random.transform, custom.transform, up.transform, down.transform };
+					var result = new List<Transform>() { underline, start.transform, mission.transform, random.transform, custom.transform, up.transform, down.transform };
 					foreach(SingleSlide item in slides) {
 						result.Add(item.transform);
 					}
@@ -109,7 +162,7 @@ namespace CARDS.Scene {
 				}
 			} else if(typeof(T) == typeof(CollideHitObject)) {
 				if(current == SectionType.Custom) {
-					List<CollideHitObject> result = new List<CollideHitObject>() { start, mission, random, custom, up, down };
+					var result = new List<CollideHitObject>() { start, mission, random, custom, up, down };
 					foreach(SingleSlide item in slides) {
 						result.Add(item.GetComponent<CollideHitObject>());
 					}
@@ -178,22 +231,31 @@ namespace CARDS.Scene {
 		}
 
 		private float initialHeight = 14;
-		private void SetCustom() {
-			List<Level> levels = Game.Instance.levels;
-			for(int i = 0; i < Mathf.Min(levels.Count, 4); i++) {
-				var sl = Instantiate(singleSlidePrefab, customParentt.transform).GetComponent<SingleSlide>();
-				sl.startGame = this;
-				sl.presentLevel = levels[i];
-				sl.index = i + 1;
-				sl.title = levels[i].name;
-				sl.transform.localPosition = new Vector3(3, -1 - i * 1.25f, initialHeight);
-				sl.SetLetters();
-				slides.Add(sl);
+		private SingleSlide NewSlide(Level level, int index, string name) {
+			var sl = Instantiate(singleSlidePrefab, customParentt.transform).GetComponent<SingleSlide>();
+			sl.startGame = this;
+			sl.presentLevel = level;
+			sl.index = index;
+			sl.title = name;
+			var pos = new Vector3(3, -1 - index * 1.25f, initialHeight);
+			sl.transform.localPosition = pos;
+			sl.pos = new Vector3(pos.x, pos.y, 0);
+			sl.free = false;
+			sl.SetLetters();
 
-				var obj = sl.GetComponent<CollideHitObject>();
-				obj.originPosition = new Vector2Int(5 + i, 2);
-				obj.offset = new Vector2(-0.5f + 0.25f * i, 0);
+			sl.CalculateCollider();
+			return sl;
+		}
+		private void SetCustom() {
+			for(int i = 0; i < Mathf.Min(levels.Count, 4); i++) {
+				slides.Add(NewSlide(levels[i], i, levels[i].name));
 			}
+			StartCoroutine(WaitCustomComplete());
+		}
+		private IEnumerator WaitCustomComplete() {
+			yield return null;
+			yield return swapCoroutine;
+			slides.ForEach((s) => s.free = true);
 		}
 		private void ClearCustom() {
 			foreach(SingleSlide ss in slides) {

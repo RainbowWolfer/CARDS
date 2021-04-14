@@ -15,13 +15,48 @@ namespace CARDS.Scene {
 
 		public GameObject[] lettersGos;
 
-		private void Start() {
-			//SetLetters();
+		public CollideHitObject colObj;
+
+		public bool free;
+		public Vector3 pos;
+
+		private void Update() {
+			if(free) {
+				transform.localPosition = Vector3.Lerp(transform.localPosition, pos, Time.deltaTime * 5);
+
+			}
 		}
+		public void MoveUp() {
+			pos.y += 1.25f;
+			index--;
+			CalculateCollider();
+		}
+		public void MoveDown() {
+			pos.y -= 1.25f;
+			index++;
+			CalculateCollider();
+		}
+
+		public void Initialized() { //for animation
+			transform.localPosition = new Vector3(3, -1 - index * 1.25f, 14);
+			pos.x = 3;
+			pos.y = -1 - index * 1.25f;
+			pos.z = 0;
+		}
+		public void FadeOut() {//for animation
+			pos.z = -0.5f;
+			Destroy(this.gameObject, 1);
+		}
+
+		public void CalculateCollider() {
+			colObj.originPosition = new Vector2Int(5 + index, 2);
+			colObj.offset = new Vector2(-0.5f + 0.25f * index, 0);
+		}
+
 		public void SetLetters() {
 			var gos = new List<GameObject>();
 			ClearLetters();
-			string s = index + " " + title;
+			string s = (index + 1) + " " + title;
 			for(int i = 0; i < Mathf.Min(s.Length, 11); i++) {
 				GameObject prefab = LettersManager.GetLetter(s[i]);
 				if(prefab == null) {

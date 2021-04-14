@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class ObjectInfoSubSection: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler {
 		public DescriptionInformation info;
 		public RectTransform rectTransform => transform as RectTransform;

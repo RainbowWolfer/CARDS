@@ -47,6 +47,16 @@ namespace CARDS.Editors {
 			}
 			GUILayout.EndHorizontal();
 
+			GUILayout.BeginHorizontal();
+			if(isLocked && GUILayout.Button("Set Current To \"S_InGameMenu\"")) {
+				ssc.Set(ssc.s_InGameMenu);
+			}
+			if(GUILayout.Button("View InGameMenu")) {
+				ssc.SetInGameMenuCurrent();
+				ssc.InstantUpdate();
+			}
+			GUILayout.EndHorizontal();
+
 			base.OnInspectorGUI();
 		}
 	}

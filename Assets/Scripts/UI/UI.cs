@@ -9,7 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class UI: MonoBehaviour {
 		public static UI Instance;
 		public TextMeshProUGUI leftNumberText;
@@ -25,6 +25,8 @@ namespace CARDS {
 		public PathfindConfirmation pfc;
 		public ObjectInformation objInfo;
 		public PlateInformation plateInfo;
+
+		public LiftingUI liftingUI;
 
 		public HintSection hintSection;
 
@@ -121,13 +123,20 @@ namespace CARDS {
 						halfContentHeight = 0;
 					}
 				}
+			} else if(Game.Instance.sceneSetting.IsInGameMenu) {
+				generalSectionRT.gameObject.SetActive(false);
+				deckPos = new Vector2(0, -1080);
+				levelEditorPos = new Vector2(0, -1080);
+				inGameHintPos = new Vector2(0, -1080);
+				mainDeckHeight = 0;
+				halfContentHeight = 0;
 			} else if(Game.Instance.sceneSetting.IsEditor) {
 				generalSectionRT.gameObject.SetActive(true);
 				deckPos = new Vector2(0, -1080);
 				levelEditorPos = new Vector2(0, 0);
 				inGameHintPos = new Vector2(0, -1080);
 			} else {
-
+				throw new Exception("No Scene Settings are matched");
 			}
 
 			if(Game.Instance.sceneSetting.current != null) {

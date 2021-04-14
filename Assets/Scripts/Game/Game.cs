@@ -1,4 +1,5 @@
 ﻿using CARDS.Scene;
+using CARDS.UserInterface;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -30,7 +31,7 @@ namespace CARDS {
 
 		public StartMenu startMenu;
 		public LevelEditor levelEditor;
-		//public Transform inGame;
+		public InGameMenu inGameMenu;
 
 		public Camera mainCamera;
 		public GameObject defaultFloor;
@@ -106,7 +107,17 @@ namespace CARDS {
 			level.lastModifiedTime = Date.Current;
 			return level;
 		}
+		public static void BackToMainMenu(){
+			ClearLevel();
+			Instance.sceneSetting.freeCamera = false;
+			Instance.sceneSetting.SetMenuCurrent();
 
+			UI.Instance.plateUI.DestoryAll();
+
+			CardsManager.Instance.ClearCards();
+
+			StartMenu.Instance.Initialize();
+		}
 		public static void StartLevel(Level level) {
 			gameFinished = false;
 			Instance.IsSelectingDeploySection = false;

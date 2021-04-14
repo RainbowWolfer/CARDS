@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class OperationInfoManager: MonoBehaviour {
 		public GameObject prefab;
 		public List<SingleOperationInfo> infos;

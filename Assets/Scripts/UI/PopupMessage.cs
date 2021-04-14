@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class PopupMessage: MonoBehaviour {
 		public Image bg;
 		public TextMeshProUGUI text;

@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!181963792 &2655988077585873504
+Preset:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PrefabManager
+  m_TargetType:
+    m_NativeTypeID: 114
+    m_ManagedTypePPtr: {fileID: 11500000, guid: e91cb80003bb8674d99094aa66c3f0ab,
+      type: 3}
+    m_ManagedTypeFallback: 
+  m_Properties:
+  - target: {fileID: 0}
+    propertyPath: m_Enabled
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorHideFlags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorClassIdentifier
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultPlate_0.id
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultPlate_0.displayName
+    value: Empty Plate
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultPlate_0.description
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultPlate_0.gameObject
+    value: 
+    objectReference: {fileID: 982128083156626128, guid: 39412924d493b294c84049b5a6e3b9b6,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: defaultPlate_0.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: 1a89a2ee07f136b4db3b007277b45c2a, type: 3}
+  - target: {fileID: 0}
+    propertyPath: friendlySpawnSection_1.id
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: friendlySpawnSection_1.displayName
+    value: Spawn Section
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: friendlySpawnSection_1.description
+    value: Where you can depoly your Tank
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: friendlySpawnSection_1.gameObject
+    value: 
+    objectReference: {fileID: 2530005237106663442, guid: 5a4c273f625cc8f43b94c69cf6ff27ad,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: friendlySpawnSection_1.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: 2a7aef9a4144f5a4c996d2e44e59c93e, type: 3}
+  - target: {fileID: 0}
+    propertyPath: exitPoint_2.id
+    value: 2
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: exitPoint_2.displayName
+    value: Exit Point
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: exitPoint_2.description
+    value: The Destination Point In Evacuation Mode
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: exitPoint_2.gameObject
+    value: 
+    objectReference: {fileID: 2628686019667119091, guid: f7e9d4d9acf1014489222d6cef5e7e62,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: exitPoint_2.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: a71e432e1aabea24f984007d69a3930b, type: 3}
+  - target: {fileID: 0}
+    propertyPath: normalEnemy_3.id
+    value: 3
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: normalEnemy_3.displayName
+    value: Normal Enemy
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: normalEnemy_3.description
+    value: Just a Dummy Enemy.
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: normalEnemy_3.gameObject
+    value: 
+    objectReference: {fileID: 8261453028456018309, guid: 7e2d9890d688e3a408970403af6dd559,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: normalEnemy_3.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: 0820441b9b77aa24dbf201b9a1c84c77, type: 3}
+  - target: {fileID: 0}
+    propertyPath: defaultCube_20.id
+    value: 20
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultCube_20.displayName
+    value: Default Cube
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultCube_20.description
+    value: Cube, Nothing more than a cube.
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defaultCube_20.gameObject
+    value: 
+    objectReference: {fileID: 1016671454181146722, guid: 5af8fbfcf978b63439bbb2f29762f317,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: defaultCube_20.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: a2255051140ce6d418d2f783bc32233f, type: 3}
+  - target: {fileID: 0}
+    propertyPath: singalTower_21.id
+    value: 21
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: singalTower_21.displayName
+    value: Singal Tower
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: singalTower_21.description
+    value: Used to transmit digital information throughout radio.
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: singalTower_21.gameObject
+    value: 
+    objectReference: {fileID: 7857463331015806606, guid: b5d232ccfe325424e895f00b1c29260e,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: singalTower_21.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: ca0e73bfaf838d342925a666b5da9f84, type: 3}
+  - target: {fileID: 0}
+    propertyPath: house01_22.id
+    value: 22
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: house01_22.displayName
+    value: House 01
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: house01_22.description
+    value: A House for a good looking right?
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: house01_22.gameObject
+    value: 
+    objectReference: {fileID: 2437475172866392279, guid: efe6915c6a5a4da41a0746e88e958300,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: house01_22.sprite
+    value: 
+    objectReference: {fileID: 21300000, guid: e89706803896240419d05e00c9ecd551, type: 3}
+  - target: {fileID: 0}
+    propertyPath: defenceFence_40.id
+    value: 40
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defenceFence_40.displayName
+    value: Defence Fence
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defenceFence_40.description
+    value: IDK
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: defenceFence_40.gameObject
+    value: 
+    objectReference: {fileID: 8617611328548469504, guid: 1ee9cedd4fff66d4fb1d6cec0fa8368d,
+      type: 3}
+  - target: {fileID: 0}
+    propertyPath: defenceFence_40.sprite
+    value: 
+    objectReference: {fileID: 0}

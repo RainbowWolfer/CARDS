@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!181963792 &2655988077585873504
+Preset:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SceneSettingContoller
+  m_TargetType:
+    m_NativeTypeID: 114
+    m_ManagedTypePPtr: {fileID: 11500000, guid: 0b0cacd6154373f4ba80013a0ec55305,
+      type: 3}
+    m_ManagedTypeFallback: 
+  m_Properties:
+  - target: {fileID: 0}
+    propertyPath: m_Enabled
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorHideFlags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorClassIdentifier
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: sun
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: cameraPivot
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: mainCamera
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: cameraShake
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: volume
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: speedCA
+    value: 5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: startMenu
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: levelEditor
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: inGameMenu
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.sunRotation.x
+    value: 45.09999
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.sunRotation.y
+    value: 208
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.sunRotation.z
+    value: 90
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraPosition.x
+    value: 0.9
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraPosition.y
+    value: 7.31
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraPosition.z
+    value: 6.55
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraRotation.x
+    value: 42.700005
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraRotation.y
+    value: 182.86
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraRotation.z
+    value: -0.000006970391
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Menu.cameraSize
+    value: 5.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.sunRotation.x
+    value: 45.10001
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.sunRotation.y
+    value: 147.30998
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.sunRotation.z
+    value: 90
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraPosition.x
+    value: 0.06
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraPosition.y
+    value: 6.48
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraPosition.z
+    value: 7.85
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraRotation.x
+    value: 45.000008
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraRotation.y
+    value: 180
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraRotation.z
+    value: -0.0000036222548
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGame.cameraSize
+    value: 7.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.sunRotation.x
+    value: 45.100018
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.sunRotation.y
+    value: 147.30998
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.sunRotation.z
+    value: 90
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraPosition.x
+    value: -2.18
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraPosition.y
+    value: 7.75
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraPosition.z
+    value: 9.3
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraRotation.x
+    value: 45.000008
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraRotation.y
+    value: 180
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraRotation.z
+    value: -0.0000048296733
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_Editor.cameraSize
+    value: 6.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.sunRotation.x
+    value: 45.10001
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.sunRotation.y
+    value: 147.31
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.sunRotation.z
+    value: 90
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraPosition.x
+    value: 0.06
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraPosition.y
+    value: 6.48
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraPosition.z
+    value: 7.85
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraRotation.x
+    value: 45.00001
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraRotation.y
+    value: 180
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraRotation.z
+    value: -0.000003622255
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: s_InGameMenu.cameraSize
+    value: 7.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: freeCamera
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: time_trans
+    value: 0.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: pivotRotY
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: pivotXZ
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: desiredPos.x
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: desiredPos.y
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: desiredPos.z
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: desiredSize
+    value: 0
+    objectReference: {fileID: 0}

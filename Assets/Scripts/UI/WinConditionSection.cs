@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class WinConditionSection: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler {
 		public Action<WinConditionSection> onClicked;
 		public bool isMain = false;

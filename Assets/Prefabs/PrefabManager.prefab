@@ -165,3 +165,5 @@ MonoBehaviour:
   - {fileID: 919132149155446097, guid: f948982bd4759ae4e8d14187022c19df, type: 3}
   - {fileID: 919132149155446097, guid: 4f7067dc5c1a57348aa7aa0b0379a6c3, type: 3}
   - {fileID: 919132149155446097, guid: ac164149fef3b0e4982a2957cfccc11c, type: 3}
+  symbols:
+  - {fileID: 919132149155446097, guid: e2fb8c3474754ef40b4ba7a4361ab94c, type: 3}

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class Button: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler {
 		public Action onClicked;
 

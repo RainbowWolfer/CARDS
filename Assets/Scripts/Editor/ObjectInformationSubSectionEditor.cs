@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEditor;
+using CARDS.UserInterface;
 
 namespace CARDS.Editors {
 	[CustomEditor(typeof(ObjectInfoSubSection))]

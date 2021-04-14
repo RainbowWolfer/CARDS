@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CARDS.UserInterface;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,7 +23,7 @@ namespace CARDS {
 
 				UI.Instance.showUpInGameHint = true;
 				UI.Instance.inGameHintSection.generalSection.ShowWinConditionText(UI.WINCONDITION_LOSE_NOHEALTH);
-				UI.Instance.plateUI.HideAll();
+				UI.Instance.plateUI.DestoryAll();
 
 				/*float time =*/
 				UI.Instance.popupMessage.Play("Level Failed", 3f, 0.1f, 2);
@@ -54,6 +55,9 @@ namespace CARDS {
 			}
 			return false;
 		}
+		public override string ToString() {
+			return "Annihilation";
+		}
 	}
 	[Serializable]
 	public class Evacuation: WinCondition {
@@ -73,7 +77,7 @@ namespace CARDS {
 
 				UI.Instance.showUpInGameHint = true;
 				UI.Instance.inGameHintSection.generalSection.ShowWinConditionText(UI.WINCONDITION_WIN_EVACUATED);
-				UI.Instance.plateUI.HideAll();
+				UI.Instance.plateUI.DestoryAll();
 
 				/*float time = */
 				UI.Instance.popupMessage.Play("Level Cleared", 3f, 0.1f, 2);
@@ -85,6 +89,9 @@ namespace CARDS {
 			}
 			return false;
 		}
+		public override string ToString() {
+			return "Evacuation";
+		}
 	}
 	[Serializable]
 	public class Survival: WinCondition {
@@ -93,6 +100,9 @@ namespace CARDS {
 		}
 		public override bool CheckWin() {
 			return false;
+		}
+		public override string ToString() {
+			return "Survival";
 		}
 	}
 

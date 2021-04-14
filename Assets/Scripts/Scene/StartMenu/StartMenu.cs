@@ -235,6 +235,7 @@ namespace CARDS.Scene {
 				return null;
 			}
 		}
+
 		public void SwapPages(Page to) {
 			if(swapCoroutine != null) {
 				return;

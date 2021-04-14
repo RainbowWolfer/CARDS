@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class SingleOperationInfo: MonoBehaviour {
 		public OperationInfoManager manager;
 		public Image bg;

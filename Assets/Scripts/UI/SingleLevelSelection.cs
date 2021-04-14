@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class SingleLevelSelection: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler/*, IDragHandler, IBeginDragHandler, IEndDragHandler*/ {
 		public LevelEditor levelEditor;
 

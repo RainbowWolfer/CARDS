@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-namespace CARDS {
+namespace CARDS.UserInterface {
 	public class LevelEditor: MonoBehaviour {
 		public List<Level> levels => Game.Instance.levels;
 
