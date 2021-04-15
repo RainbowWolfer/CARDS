@@ -166,11 +166,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 18
+  m_fontSize: 29.55
+  m_fontSizeBase: 13
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 10
   m_fontSizeMax: 72
   m_fontStyle: 32
   m_HorizontalAlignment: 2
@@ -979,6 +979,7 @@ MonoBehaviour:
   drag: 0
   contact: 0
   ableToFinishDrag: 0
+  effectTargets: []
 --- !u!1 &936280463580976273
 GameObject:
   m_ObjectHideFlags: 0

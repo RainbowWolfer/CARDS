@@ -35,6 +35,8 @@ namespace CARDS.Scene {
 					isOn = true;
 					if(MouseUp()) {
 						inGameMenu.IsOptionOn = true;
+						SceneSettingContoller.ResetPivot();
+						//should record current pivot?
 					}
 					if(MouseOn() && !inGameMenu.IsOptionOn) {
 						optionIconRed = true;

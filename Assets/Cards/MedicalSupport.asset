@@ -23,17 +23,17 @@ MonoBehaviour:
   description: "Call in a medical drop from a hovering plane. \nGain 50 health Instantly."
   icon: {fileID: 0}
   iconNumber: 0
-  apCost: 0
-  damage:
-    show: 0
-    number: 0
-  armor:
-    show: 0
-    number: 0
-  ability:
-    show: 0
-    number: 0
-  showEffectRange: 1
+  apCost: 20
+  upgradable: 0
+  damage: 0
+  armor: 0
+  ability: 50
   effectRange: 3
+  damage_u: 0
+  armor_u: 0
+  ability_u: 0
+  effectRange_u: 0
+  showNumber: 50
+  showEffectRange: 1
   sightBlock: 0
   upgraded: 0

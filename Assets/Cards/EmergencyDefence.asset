@@ -25,16 +25,16 @@ MonoBehaviour:
   icon: {fileID: 0}
   iconNumber: 0
   apCost: 0
-  damage:
-    show: 0
-    number: 0
-  armor:
-    show: 0
-    number: 0
-  ability:
-    show: 0
-    number: 0
+  upgradable: 0
+  damage: 20
+  armor: 0
+  ability: 0
+  effectRange: 3
+  damage_u: 0
+  armor_u: 0
+  ability_u: 0
+  effectRange_u: 0
+  showNumber: 20
   showEffectRange: 0
-  effectRange: 0
   sightBlock: 0
   upgraded: 0

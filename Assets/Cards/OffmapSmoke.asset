@@ -24,17 +24,17 @@ MonoBehaviour:
     friendly. \nGain (Smoke) Buff For 2 Round."
   icon: {fileID: 0}
   iconNumber: 0
-  apCost: 0
-  damage:
-    show: 0
-    number: 0
-  armor:
-    show: 0
-    number: 0
-  ability:
-    show: 0
-    number: 0
-  showEffectRange: 1
+  apCost: 25
+  upgradable: 0
+  damage: 0
+  armor: 0
+  ability: 0
   effectRange: 2
+  damage_u: 0
+  armor_u: 0
+  ability_u: 0
+  effectRange_u: 0
+  showNumber: 2
+  showEffectRange: 1
   sightBlock: 0
   upgraded: 0

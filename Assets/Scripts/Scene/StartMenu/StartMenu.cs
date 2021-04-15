@@ -120,6 +120,7 @@ namespace CARDS.Scene {
 					SetSelection(obj, ref b);
 					if(Input.GetMouseButtonDown(0)) {
 						Debug.Log("Something Magic Happening");
+						EasterEggsManager.New();
 					}
 				} else if(obj.callBackMessage == "LeftWall") {
 					backButton.SetBackButton(false);
@@ -229,7 +230,7 @@ namespace CARDS.Scene {
 
 		public static CollideHitObject RayCastObject() {
 			Ray ray = Game.Instance.mainCamera.ScreenPointToRay(Input.mousePosition);
-			if(Physics.Raycast(ray, out RaycastHit hit, int.MaxValue, ~LayerMask.GetMask("UI"))) {
+			if(Physics.Raycast(ray, out RaycastHit hit, int.MaxValue, ~LayerMask.GetMask("UI", "EasterEggs"))) {
 				return hit.transform.GetComponent<CollideHitObject>();
 			} else {
 				return null;

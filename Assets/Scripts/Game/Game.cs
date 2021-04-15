@@ -1,4 +1,5 @@
-﻿using CARDS.Scene;
+﻿using CARDS.Games.CombinedKeysController;
+using CARDS.Scene;
 using CARDS.UserInterface;
 using System;
 using System.Collections;
@@ -8,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using static CARDS.Games.CombinedKeysController.CombinedKeysController;
 using Random = UnityEngine.Random;
 
 namespace CARDS {
@@ -107,7 +109,7 @@ namespace CARDS {
 			level.lastModifiedTime = Date.Current;
 			return level;
 		}
-		public static void BackToMainMenu(){
+		public static void BackToMainMenu() {
 			ClearLevel();
 			Instance.sceneSetting.freeCamera = false;
 			Instance.sceneSetting.SetMenuCurrent();
@@ -355,7 +357,7 @@ namespace CARDS {
 					if(Input.GetMouseButtonDown(0) && mouseInPoint) {
 						var t = Instantiate(playerTankPrefab).GetComponent<Tank>();
 						t.transform.position = new Vector3(v.x, 0, v.y) - Grid.Offset<Vector3>();
-						t.Initialize(v, Direction.DX, 1000);
+						t.Initialize(v, Direction.DX, 999);
 						t.gameObject.GetComponent<Player>().tank = t;
 						t.name = "Player Tank";
 						Instance.activeObjects.Add(t);
@@ -374,6 +376,9 @@ namespace CARDS {
 
 			//}
 
+		}
+		private void FixedUpdate() {
+			//CombinedKeysController.Test();
 		}
 
 		public static void WinConditionCheck() {

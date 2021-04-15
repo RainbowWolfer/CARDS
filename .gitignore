@@ -12,6 +12,8 @@
 
 /[Aa]ssets/[Tt]extMesh Pro/
 
+/[Ee]xport/
+
 # Never ignore Asset meta data
 /[Aa]ssets/**/*.meta
 

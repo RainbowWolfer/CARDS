@@ -49,7 +49,7 @@ namespace CARDS.Scene {
 		private void UpdateBrifeMenuPosition(bool show) {
 			Transform t = briefMenu.transform;
 			if((t.localPosition.y == -15f && !show) || (t.localPosition.y == -2.25f) && show) {
-				Debug.Log("Sleeping");
+				//Debug.Log("Sleeping");
 				return;
 			}
 			t.localPosition = new Vector3(t.localPosition.x, Mathf.SmoothDamp(t.localPosition.y, show ? -2.25f : -15f, ref cv1, 0.2f), t.localPosition.z);

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CARDS.UserInterface;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,9 @@ namespace CARDS {
 				case CardsName.ArtilleryStrike:
 					break;
 				case CardsName.DirectFire:
-					DirectFire(Game.GetActiveObject(coord));
+					ActiveObject ao = Game.GetActiveObject(coord);
+					DirectFire(ao, card.GetDamage());
+					LiftingUI.NewLift(ao, SpritesManager.Instance.damage, -card.GetDamage());
 					break;
 				case CardsName.EmergencyDefence:
 					break;
@@ -32,6 +35,7 @@ namespace CARDS {
 					break;
 				case CardsName.MedicalSupport:
 					MedicalSupport(coord);
+					LiftingUI.NewLifts(effectTargets, SpritesManager.Instance.health, card.GetAbility());
 					break;
 				case CardsName.MirrorShield:
 					break;
@@ -49,7 +53,8 @@ namespace CARDS {
 				case CardsName.SelfMaintenance:
 					break;
 				case CardsName.ShieldUp:
-					ShieldUp(Player.Instance.tank);
+					ShieldUp(Player.Instance.tank, card.GetArmor());
+					LiftingUI.NewLift(Player.Instance.tank, SpritesManager.Instance.shield, card.GetArmor());
 					break;
 				case CardsName.ShootAndRun:
 					break;
@@ -59,6 +64,7 @@ namespace CARDS {
 					break;
 				case CardsName.TaticalReload:
 					AddAP(card.ability);
+					LiftingUI.NewLift(Player.Instance.tank, SpritesManager.Instance.fuel, card.ability);
 					break;
 				case CardsName.TerrorDrone:
 					TerrorDrone(coord);
@@ -82,8 +88,8 @@ namespace CARDS {
 			aos = aos.Where((e) => e.accectBuffs.Contains(type)).ToList();
 		}
 
-		public static void DirectFire(ActiveObject enemy) {
-			enemy.TakeDamage(10);
+		public static void DirectFire(ActiveObject enemy, int damage) {
+			enemy.TakeDamage(damage);
 		}
 		public static void OffmapSmoke(Vector2Int pos) {
 			var v = Object.Instantiate(Game.Instance.prefab_OffmapSmokeGroup).GetComponent<OffmapSmokeEffect>();
@@ -94,8 +100,6 @@ namespace CARDS {
 		}
 		public static void MedicalSupport(Vector2Int pos) {
 			var v = Object.Instantiate(Game.Instance.prefab_MedicalSupportGroup).GetComponent<MedicalSupportEffect>();
-
-			BuffFilter(ref effectTargets, BuffType.SmokeCovered);
 
 			v.Initialize(pos, effectTargets);
 		}
@@ -112,8 +116,8 @@ namespace CARDS {
 
 			v.Initialize(pos - Grid.Offset<Vector2Int>(), effectTargets);
 		}
-		public static void ShieldUp(ActiveObject ao) {
-			ao.AddArmor(6);
+		public static void ShieldUp(ActiveObject ao, int amount) {
+			ao.AddArmor(amount);
 		}
 		public static void AddAP(int amount) {
 			CardsManager.Instance.AddAP(amount);

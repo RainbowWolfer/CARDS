@@ -24,9 +24,6 @@ namespace CARDS {
 		public int iconNumber;
 		public int apCost;
 
-		//public NumberType[] GetAllTypes() => new NumberType[] { damage, armor, ability };
-
-		//public NumberType GetNumber() => GetAllTypes().ToList().Find((t) => t.show);
 		[Space(10)]
 		public bool upgradable;
 		[Header("Normal")]
@@ -46,13 +43,14 @@ namespace CARDS {
 		public bool showEffectRange;
 		public bool sightBlock;
 
-		//public Buff buff;
-		//public State state;
-		//public int 
-
 		[Header("Instance Properties")]
 		[Space(10)]
 		public bool upgraded;
+
+		public int GetDamage() => upgraded ? damage_u : damage;
+		public int GetArmor() => upgraded ? armor_u : armor;
+		public int GetAbility() => upgraded ? ability_u : ability;
+		public int GetEffectRange() => upgraded ? effectRange_u : effectRange;
 
 		public static string RefillSpace(string str) {
 			for(int i = 1; i < str.Length; i++) {
