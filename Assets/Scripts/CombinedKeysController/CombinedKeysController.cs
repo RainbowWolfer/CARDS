@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace CARDS.Games.CombinedKeysController {
+namespace CARDS.CombinedKeysController {
 	public static class CombinedKeysController {
 		public static Coroutine Current { get; private set; }
 

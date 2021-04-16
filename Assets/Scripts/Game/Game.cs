@@ -1,4 +1,4 @@
-﻿using CARDS.Games.CombinedKeysController;
+﻿using CARDS.CombinedKeysController;
 using CARDS.Scene;
 using CARDS.UserInterface;
 using System;
@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
-using static CARDS.Games.CombinedKeysController.CombinedKeysController;
+using static CARDS.CombinedKeysController.CombinedKeysController;
 using Random = UnityEngine.Random;
 
 namespace CARDS {
