@@ -69,6 +69,9 @@ namespace CARDS {
 			gameStarted = true;
 			levels = SaveLoadSystem.LoadLevels().ToList();
 		}
+		private void Start() {
+			Debug.Log(MultiLanguageSystem.FindString("Section Selection", LanguageType.Chinese));
+		}
 
 		public static Level NewDefaultLevel(string name) {
 			Level level = new Level() {
@@ -331,9 +334,13 @@ namespace CARDS {
 
 
 		private void Update() {
-			//Debug.Log(Time.time);
 			if(Input.GetKeyDown(KeyCode.G)) {
-				UI.Instance.popupMessage.Play(RandomString(14), 4f);
+				//UI.Instance.popupMessage.Play(RandomString(14), 4f);
+				if(MultiLanguageSystem.Language == LanguageType.Chinese) {
+					MultiLanguageSystem.Language = LanguageType.English;
+				} else {
+					MultiLanguageSystem.Language = LanguageType.Chinese;
+				}
 			}
 			CalculateMousePosition();
 
@@ -648,7 +655,19 @@ namespace CARDS {
 			}
 			return str;
 		}
-
+		public static string GetObjecHierarchy(Transform obj) {
+			string s = obj.name + "/";
+			if(obj.parent != null) {
+				s += GetObjecHierarchy(obj.parent);
+			}
+			return s;
+		}
+		//public static string GetObjecHierarchy2(Transform obj) {
+		//	if(obj.parent != null) {
+		//		string s = GetObjecHierarchy2(obj.parent);
+		//	}
+		//	return obj.name;
+		//}
 	}
 
 	public class GameInfo {

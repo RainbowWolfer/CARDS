@@ -1,0 +1,12 @@
+Section Selection|EN|Section Selection
+Section Selection|CN|区域选择
+
+Test|EN|Hello World
+Test|EN|Hello W ERWETRorld
+
+Test_NEW|EN|rewHello World
+
+WTF IS THIS|EN|Hello Wreworld
+
+No GOD|EN|NODE21
+No GOD|CN|不不不!!

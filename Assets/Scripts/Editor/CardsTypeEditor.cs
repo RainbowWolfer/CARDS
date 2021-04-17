@@ -34,21 +34,21 @@ namespace CARDS {
 				Debug.Log(result);
 			}
 			return;
-			if(GUILayout.Button("Assign All Cards Name")) {
-				DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Cards");
-				FileInfo[] info = dir.GetFiles("*.asset");
+			//if(GUILayout.Button("Assign All Cards Name")) {
+			//	DirectoryInfo dir = new DirectoryInfo(Application.dataPath + "/Cards");
+			//	FileInfo[] info = dir.GetFiles("*.asset");
 
-				foreach(FileInfo file in info) {
-					StreamReader reader = new StreamReader(file.FullName);
-					string content = reader.ReadToEnd();
-					reader.Close();
-					Debug.Log("Doing File " + file.Name);
-					ReplaceNumber(ref content, Convert(GetName(content)));
+			//	foreach(FileInfo file in info) {
+			//		StreamReader reader = new StreamReader(file.FullName);
+			//		string content = reader.ReadToEnd();
+			//		reader.Close();
+			//		Debug.Log("Doing File " + file.Name);
+			//		ReplaceNumber(ref content, Convert(GetName(content)));
 
-					File.WriteAllText(file.FullName, content);
-				}
-				Debug.Log("Done");
-			}
+			//		File.WriteAllText(file.FullName, content);
+			//	}
+			//	Debug.Log("Done");
+			//}
 		}
 		private void ReplaceNumber(ref string content, CardsName target) {
 			GetNumberIndexs(content, out int start, out int end);
