@@ -12,6 +12,7 @@ namespace CARDS {
 
 	[CreateAssetMenu(fileName = "Card Name", menuName = "Cards/New Card Properties")]
 	public class Card: ScriptableObject {
+		//public static 
 		public CardsName cardName;
 		public CardType cardType;
 		public TargetType targetType;
@@ -81,6 +82,16 @@ namespace CARDS {
 			this.block = block;
 			this.empty = empty;
 		}
+	}
+
+	public class CardTextInfo {
+		public string Source { get; private set; }
+		public string Name { get; private set; }
+		public string Description { get; private set; }
+		public CardTextInfo(string source) {
+			this.Source = source;
+		}
+
 	}
 	//[Serializable]
 	//public struct NumberType {
