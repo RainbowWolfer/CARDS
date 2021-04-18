@@ -10,3 +10,62 @@ WTF IS THIS|EN|Hello Wreworld
 
 No GOD|EN|NODE21
 No GOD|CN|不不不!!
+
+
+CARD_ArtilleryStrike|EN|{Aertillery Strike} Call in a 305mm devastating artillery round destorying a small area. Watct out for Friendly Fire! @Cause 50 Damage to 3x3 Grid.
+CARD_ArtilleryStrike|CN|{火炮打击} 呼叫一个305毫米的毁灭性炮弹对一小范围区域进行打击。注意友军伤害！@对3x3区域造成50伤害。
+
+CARD_DirectFire|EN|{Direct Fire}Regular Load and Fire Training Would Do This Well.@Cause 15 Damage.
+CARD_DirectFire|CN|{直接射击}日常的装弹开火训练就能做好的工作。@造成15伤害。
+
+CARD_EmergencyDefence|EN|{Emergency Defence}Throw Several Grenades Out of the Lit. @Damage Surrounding Enemies but disable Self for 1 round for crew being shock by explosion.
+CARD_EmergencyDefence|CN|{紧急自卫}从舱盖扔几个手榴弹出去。@对周围敌人造成伤害，但自己会因为爆炸冲击波冲击而停止一回合。
+
+CARD_FieldReport|EN|{Field Report}Analysis battlefield and report to the HQ. @Each enemy that has buff draws an additional card to your hand.
+CARD_FieldReport|CN|{战况汇报}分析战场状况并上报给HQ。@每一个在场有BUFF的敌人会使玩家抽一张卡。
+
+CARD_InfiltrationAmplified|EN|{infiltration Amplified}Effect All. @Double (Infiltrated) Buff Duration And Cause 5 Damage To Those Who Have This Buff.
+CARD_InfiltrationAmplified|CN|{侵入增幅}影响在场所有单位。@使（入侵）BUFF变成双倍，并对有次BUFF的单位造成5点伤害。
+
+CARD_MedicalSupport|EN|{Medical Support}Call in a medical drop from a hovering plane. @Gain 50 health Instantly.
+CARD_MedicalSupport|CN|{医疗支援}呼叫一个战机经行医疗箱空投。@立即获得50点生命值。
+
+CARD_MirrorShield|EN|{Mirror Shield}Generate a temporary shield which reflect enemy attack. @Reflect Damage And Absorb 50% damage.
+CARD_MirrorShield|CN|{镜面护盾}生成一个暂时性的反射护照。@反弹伤害同时吸收50%伤害。
+
+CARD_OffmapSmoke|EN|{Offmap Smoke}Coordinate nearby mortal teams to fire several smoke barrage to cover friendly. @Gain (Smoke) Buff For 2 Round.
+CARD_OffmapSmoke|CN|{场外烟雾支援}协调附近的迫击炮队伍发射几发烟雾弹来掩护友军。@获得两回合的（烟雾）BUFF。
+
+CARD_PiercingShot|EN|{Piercing Shot}Fire a round of AP, cause damage directly to the health ignoring armors.@Cause 30 Damage Ignore Armor.
+CARD_PiercingShot|CN|{穿甲弹}发射一发穿甲弹，忽视护甲直接对血量造成伤害。@忽视护甲造成30点伤害。
+
+CARD_Predict|EN|{Predict}Predict enemies attack patterm and does adequate preparation.
+Reduce 75% Damage taken next round.
+CARD_Predict|CN|{预测}预测了敌人的攻击模式，并且做好了充足的准备。@下一回合的伤害减免75%。
+
+CARD_RadioIntercept|EN|{Radio Intercept}Hack into enemies Radio system. @Disable enemies for 1 round.
+CARD_RadioIntercept|CN|{无线电干扰}黒进敌人的通讯系统。@让敌人丧失一回合的行动能力。
+
+CARD_Restart|EN|{Restart}Redraw 5 Cards.
+CARD_Restart|CN|{重新开始}重新抽5张牌。
+
+CARD_SelfMaintenance|EN|{Self Maintenance}Crews take a serious repair and maintenance on their lovely tank. @Dispel all buffs and gain 1 (immunity).
+CARD_SelfMaintenance|CN|{全面检修}成员对他们的坦克进行一次全面的检查和维修。@驱散所有的BUFFs并且获得一回合的（免疫）BUFF。
+
+CARD_ShieldUp|EN|{Shield Up}Simply put some sandbags on. @Add 30 Armor.
+CARD_ShieldUp|CN|{护盾}放一些沙包作为防护。@增加30护甲。
+
+CARD_ShootAndRun|EN|{Shoot And Run}After using, if you have used least 1 attack card in this round, the cost of movements in next round will be reduced by 50%.
+CARD_ShootAndRun|EN|{打带跑}使用之后，如果此回合内至少使用过一次攻击卡牌，下回合的移动消耗减少50%。
+
+CARD_SnapShot|EN|{Snap Shot}Quick Snap machine gun shots. @Cause Multiple low Damage;
+CARD_SnapShot|EN|{快速射击} 机枪快速扫射。@造成多次的低伤害。
+
+CARD_TakeAim|EN|{Take Aim}Instead of rapid firing, crews take a bit of more attention into aiming the critical spot of enemies. @Next Attack Cause 2X Damage. Also ignore miss.
+CARD_TakeAim|EN|{瞄准}相对快速射击，取而代之花费更多的精力放在瞄准敌人的致命点。@下回合造成2被伤害，无视闪避。
+
+TaticalReload|EN|{Tatical Reload}Reloading is also an important thing to master on the battlefield.@Refuel 40 AP Cost.
+TaticalReload|EN|{战术装弹} 换弹也是战场上需要精通的一件小事。@填装40点油料。
+
+TerrorDrone|EN|{Terror Drone}Deploy several terror drones to infiltrate enemies. @Each Enemies Gain 3 (Infilrated).
+TerrorDrone|CN|{恐怖机器人}部署数个恐怖机器人来侵入敌人。@每个侵入的敌人获得三回合的（侵入）Buff。

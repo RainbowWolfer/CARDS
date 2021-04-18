@@ -17,8 +17,12 @@ namespace CARDS {
 		public TargetType targetType;
 		public Sprite image;
 		public Color? defaultColor;
+
 		[TextArea(4, 10)]
 		public string description;
+
+		//[TextArea(4, 10)]
+		//public string description;
 
 		public Sprite icon;//30x30
 		public int iconNumber;
