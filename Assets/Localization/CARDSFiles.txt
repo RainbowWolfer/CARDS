@@ -1,8 +1,8 @@
-CARD_ArtilleryStrike|EN|{Aertillery Strike} Call in a 305mm devastating artillery round destorying a small area. Watct out for Friendly Fire! @Cause 50 Damage to 3x3 Grid.
-CARD_ArtilleryStrike|CN|{火炮打击} 呼叫一个305毫米的毁灭性炮弹对一小范围区域进行打击。注意友军伤害！@对3x3区域造成50伤害。
+CARD_ArtilleryStrike|EN|{Aertillery Strike} Call in a 305mm devastating artillery round destorying a small area. Watct out for Friendly Fire! @Cause [50] Damage to 3x3 Grid.^[100]
+CARD_ArtilleryStrike|CN|{火炮打击} 呼叫一个305毫米的毁灭性炮弹对一小范围区域进行打击。注意友军伤害！@对3x3区域造成[50]伤害。 ^[100]
 
-CARD_DirectFire|EN|{Direct Fire}Regular Load and Fire Training Would Do This Well.@Cause 15 Damage.
-CARD_DirectFire|CN|{直接射击}日常的装弹开火训练就能做好的工作。@造成15伤害。
+CARD_DirectFire|EN|{Direct Fire}Regular Load and Fire Training Would Do This Well.@Cause [15] Damage. ^[30]
+CARD_DirectFire|CN|{直接射击}日常的装弹开火训练就能做好的工作。@造成[15]伤害。^[30]
 
 CARD_EmergencyDefence|EN|{Emergency Defence}Throw Several Grenades Out of the Lit. @Damage Surrounding Enemies but disable Self for 1 round for crew being shock by explosion.
 CARD_EmergencyDefence|CN|{紧急自卫}从舱盖扔几个手榴弹出去。@对周围敌人造成伤害，但自己会因为爆炸冲击波冲击而停止一回合。

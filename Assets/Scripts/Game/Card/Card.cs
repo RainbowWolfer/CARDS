@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,25 @@ namespace CARDS {
 
 	[CreateAssetMenu(fileName = "Card Name", menuName = "Cards/New Card Properties")]
 	public class Card: ScriptableObject {
-		//public static 
+		public static Dictionary<CardsName, CardTextInfo> textInfos;
+
+		public static void Initialize() {
+			textInfos = new Dictionary<CardsName, CardTextInfo>();
+			List<string> ss = File.ReadAllLines(MultiLanguageSystem.PATH_CARD).ToList();
+			ss.RemoveAll((s) => s.Length == 0);
+
+			for(int i = 0; i < int.MaxValue; i++) {
+				CardsName name = (CardsName)i;
+				if(int.TryParse(name.ToString(), out int result)) {
+					continue;
+				}
+				//find line 
+				List<string> lines = ss.FindAll((s) => s.StartsWith("CARD_" + name.ToString()));
+				textInfos.Add(name, new CardTextInfo(lines));
+
+			}
+		}
+
 		public CardsName cardName;
 		public CardType cardType;
 		public TargetType targetType;
@@ -21,6 +40,7 @@ namespace CARDS {
 
 		[TextArea(4, 10)]
 		public string description;
+		public CardTextInfo textInfo;
 
 		//[TextArea(4, 10)]
 		//public string description;
@@ -85,11 +105,91 @@ namespace CARDS {
 	}
 
 	public class CardTextInfo {
-		public string Source { get; private set; }
-		public string Name { get; private set; }
-		public string Description { get; private set; }
-		public CardTextInfo(string source) {
+		public List<string> Source { get; private set; }
+		public string Name_EN { get; private set; }
+		public string Name_CN { get; private set; }
+		public string Description_EN { get; private set; }
+		public string Description_CN { get; private set; }
+		public string Description_EN_Upgraded { get; private set; }
+		public string Description_CN_Upgraded { get; private set; }
+
+		public CardTextInfo(List<string> source) {
 			this.Source = source;
+			//Debug.Log(source.Count);
+
+			foreach(string line in source) {
+				int firstBlock = line.IndexOf('|');
+				int secondBlock = line.IndexOf('|', firstBlock + 1);
+				string sub_lan = line.Substring(firstBlock + 1, secondBlock - firstBlock - 1).Trim();
+
+				int leftBracket = line.IndexOf('{', secondBlock);
+				int rightBracket = line.IndexOf('}', leftBracket + 1);
+				string title = line.Substring(leftBracket + 1, rightBracket - leftBracket - 1).Trim();
+				//Debug.Log(title);
+
+				string content;
+				int caret = line.IndexOf('^');//-1?
+				if(caret != -1) {
+					content = line.Substring(rightBracket + 1, caret - rightBracket - 1).Trim();
+				} else {
+					content = line.Substring(rightBracket, line.Length - rightBracket).Trim();
+				}
+				content = content.Replace("@", "\n");
+				//Debug.Log(content);
+
+				string content_upgraded = "";
+				if(caret != -1) {
+					string[] afterCaret = line.Substring(caret + 1, line.Length - caret - 1).Split(',');
+					for(int i = 0; i < afterCaret.Length; i++) {
+						string s = afterCaret[0].Trim('[', ']');
+						content_upgraded = content.Replace(FindBrackets(content, i), s);
+					}
+				}
+				//Debug.Log(content_upgraded);
+
+
+				content = content.Replace("[", "");
+				content = content.Replace("]", "");
+
+				if(sub_lan == "CN") {
+					Name_CN = title;
+					Description_CN = content;
+					Description_CN_Upgraded = content_upgraded;
+				} else if(sub_lan == "EN") {
+					Name_EN = title;
+					Description_EN = content;
+					Description_EN_Upgraded = content_upgraded;
+				} else {
+					throw new Exception();
+				}
+			}
+
+		}
+
+		private string FindBrackets(string source, int countIndex) {
+			//Debug.Log("Start Searching : " + source);
+			int count = 0;
+			int startIndex = -1;
+			int endIndex = -1;
+			for(int i = 0; i < source.Length; i++) {
+				char c = source[i];
+				if(c == '[') {
+					if(countIndex == count) {
+						startIndex = i;
+					}
+					count++;
+				} else if(c == ']' && startIndex != -1) {
+					endIndex = i;
+				}
+			}
+			if(count > countIndex + 1) {
+				throw new Exception(count + " : " + countIndex);
+			}
+			return source.Substring(startIndex, endIndex - startIndex + 1);
+		}
+
+		private void Replace(ref string source, string oldStr, string newStr, int startIndex) {
+
 		}
 
 	}

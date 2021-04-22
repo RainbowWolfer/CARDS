@@ -68,6 +68,7 @@ namespace CARDS {
 			Instance = this;
 			gameStarted = true;
 			levels = SaveLoadSystem.LoadLevels().ToList();
+			Card.Initialize();
 		}
 		private void Start() {
 			Debug.Log(MultiLanguageSystem.FindString("Section Selection", LanguageType.Chinese));

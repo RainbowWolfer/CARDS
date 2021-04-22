@@ -23,6 +23,8 @@ namespace CARDS {
 
 		private static List<LocalizationLines> localizationLines;
 		public static readonly string PATH = Application.dataPath + "/Localization/LocalizationFile.txt";
+		public static readonly string PATH_CARD = Application.dataPath + "/Localization/CARDSFiles.txt";
+
 
 		public static List<MultiLanguageInstance> instances;
 
@@ -47,23 +49,16 @@ namespace CARDS {
 			string lastID = "";
 			List<string> lines = null;
 			for(int i = 0; i < ss.Count; i++) {
-				//Debug.Log("reading line of : " + ss[i]);
 				string[] part = ss[i].Split('|');
 				if(lastID != part[0]) {
-					//Debug.Log("no the same");
 					lastID = part[0];
 					if(lines != null) {
-						//Debug.Log("add new of " + lines[0]);
 						localizationLines.Add(new LocalizationLines(lines));
 					}
-					//new
 					lines = new List<string> { ss[i] };
 				} else {
-					//Debug.Log("same");
-					//same
 					lines.Add(ss[i]);
 				}
-				//if it is last one
 				if(i == ss.Count - 1) {
 					localizationLines.Add(new LocalizationLines(lines));
 				}
