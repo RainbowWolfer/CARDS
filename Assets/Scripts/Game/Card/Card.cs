@@ -23,12 +23,11 @@ namespace CARDS {
 			for(int i = 0; i < int.MaxValue; i++) {
 				CardsName name = (CardsName)i;
 				if(int.TryParse(name.ToString(), out int result)) {
-					continue;
+					break;
 				}
 				//find line 
 				List<string> lines = ss.FindAll((s) => s.StartsWith("CARD_" + name.ToString()));
 				textInfos.Add(name, new CardTextInfo(lines));
-
 			}
 		}
 
@@ -38,9 +37,28 @@ namespace CARDS {
 		public Sprite image;
 		public Color? defaultColor;
 
-		[TextArea(4, 10)]
-		public string description;
-		public CardTextInfo textInfo;
+		public CardTextInfo GetTextInfo() => textInfos[cardName];
+
+		public string GetName() {
+			switch(MultiLanguageSystem.CurrentLanguage) {
+				case LanguageType.English:
+					return GetTextInfo().Name_EN;
+				case LanguageType.Chinese:
+					return GetTextInfo().Name_CN;
+				default:
+					throw new Exception("Language Error");
+			}
+		}
+		public string GetDescription() {
+			switch(MultiLanguageSystem.CurrentLanguage) {
+				case LanguageType.English:
+					return upgraded ? GetTextInfo().Description_EN_Upgraded : GetTextInfo().Description_EN;
+				case LanguageType.Chinese:
+					return upgraded ? GetTextInfo().Description_CN_Upgraded : GetTextInfo().Description_CN;
+				default:
+					throw new Exception("Language Error");
+			}
+		}
 
 		//[TextArea(4, 10)]
 		//public string description;

@@ -21,7 +21,7 @@ namespace CARDS {
 		public string str_cn;
 
 		public string GetCurrentLanguageText() {
-			switch(MultiLanguageSystem.Language) {
+			switch(MultiLanguageSystem.CurrentLanguage) {
 				case LanguageType.English:
 					return str_en;
 				case LanguageType.Chinese:

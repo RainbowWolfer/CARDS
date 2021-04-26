@@ -77,7 +77,7 @@ namespace CARDS.UserInterface.InGameHint {
 		}
 		public void UpdateInfo(Card c) {
 			nameText.text = Card.RefillSpace(c.cardName.ToString()) + "\n - " + c.cardType.ToString();
-			descriptionText.text = c.description;
+			descriptionText.text = c.GetDescription();
 			string C(bool b) => b ? "green" : "red";
 			effectText.text =
 			"<color=" + C(c.targetType.self) + ">Self</color>\t\t" +

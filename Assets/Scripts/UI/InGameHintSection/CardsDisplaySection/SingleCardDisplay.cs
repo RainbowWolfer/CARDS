@@ -45,7 +45,7 @@ namespace CARDS.UserInterface.InGameHint {
 			} else {
 				bgImage.sprite = card.image;
 			}
-			title.text = Card.RefillSpace(card.cardName.ToString());
+			title.text = Card.RefillSpace(card.GetName());
 
 			numberText.text = card.showNumber.ToString();
 			icon.sprite = card.icon;

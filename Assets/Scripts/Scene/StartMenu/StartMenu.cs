@@ -27,6 +27,9 @@ namespace CARDS.Scene {
 		public Transform textL;
 		public Transform textR;
 
+		public Transform block_EN;
+		public Transform block_CN;
+
 		public Page currentPage;
 		public Coroutine swapCoroutine;
 		public static bool starting = true;
@@ -222,6 +225,9 @@ namespace CARDS.Scene {
 		private void DisplayDefaultLR(float l, float r) {
 			textL.localPosition = Vector3.SmoothDamp(textL.localPosition, new Vector3(1, l, 9), ref cv1, 0.15f);
 			textR.localPosition = Vector3.SmoothDamp(textR.localPosition, new Vector3(-9, r, -1), ref cv2, 0.15f);
+		}
+		private void DisplayLanguageSelection(bool b) {
+			
 		}
 
 		private void EnableSelection(bool b) {

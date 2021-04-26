@@ -185,8 +185,8 @@ namespace CARDS.UserInterface {
 			} else {
 				bgImage.sprite = card.image;
 			}
-			title.text = Card.RefillSpace(card.cardName.ToString());
-			description.text = card.description;
+			title.text = Card.RefillSpace(card.GetName());
+			description.text = card.GetDescription();
 
 			numberText.text = card.showNumber.ToString();
 			icon.sprite = card.icon;

@@ -12,7 +12,7 @@ namespace CARDS {
 		public static event OnLanguageChangedEventHandler OnLanguageChanged;
 
 		private static LanguageType type;
-		public static LanguageType Language {
+		public static LanguageType CurrentLanguage {
 			get => type;
 			set {
 				type = value;

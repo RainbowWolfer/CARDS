@@ -24,6 +24,7 @@ namespace CARDS {
 		public List<Level> levels;
 		public Level currentLevel;
 		public WinCondition winCondition => currentLevel.winCondition;
+		public static LanguageType CurrentLanguage => MultiLanguageSystem.CurrentLanguage;
 		public static GameInfo info;
 
 		public List<ActiveObject> activeObjects;
@@ -337,10 +338,10 @@ namespace CARDS {
 		private void Update() {
 			if(Input.GetKeyDown(KeyCode.G)) {
 				//UI.Instance.popupMessage.Play(RandomString(14), 4f);
-				if(MultiLanguageSystem.Language == LanguageType.Chinese) {
-					MultiLanguageSystem.Language = LanguageType.English;
+				if(MultiLanguageSystem.CurrentLanguage == LanguageType.Chinese) {
+					MultiLanguageSystem.CurrentLanguage = LanguageType.English;
 				} else {
-					MultiLanguageSystem.Language = LanguageType.Chinese;
+					MultiLanguageSystem.CurrentLanguage = LanguageType.Chinese;
 				}
 			}
 			CalculateMousePosition();
