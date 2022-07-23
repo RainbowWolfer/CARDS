@@ -16804,8 +16804,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<size=120>| Victrious \u80DC\u5229 |</size>\nBy Elemenating All Enemies"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3003547e2f0fb6e41836a8c38603c62a, type: 2}
-  m_sharedMaterial: {fileID: -7636892980793948384, guid: 3003547e2f0fb6e41836a8c38603c62a,
+  m_fontAsset: {fileID: 11400000, guid: 57afce02633b1824db0fc623183fdda2, type: 2}
+  m_sharedMaterial: {fileID: 6865810659923815447, guid: 57afce02633b1824db0fc623183fdda2,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
