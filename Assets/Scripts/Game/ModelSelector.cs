@@ -51,6 +51,13 @@ namespace CARDS {
 			topF.localPosition = Vector3.Lerp(topF.localPosition, new Vector3(1, h, 1) - Vector3.one + offset, Time.deltaTime * speed);
 		}
 
+		public void EnableTop(bool top) {
+			topF.gameObject.gameObject.SetActive(top);
+			topB.gameObject.gameObject.SetActive(top);
+			topL.gameObject.gameObject.SetActive(top);
+			topR.gameObject.gameObject.SetActive(top);
+		}
+
 		public void Set() {
 			transform.position = new Vector3(originalPos.x, 0, originalPos.y);
 

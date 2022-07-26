@@ -68,6 +68,8 @@ namespace CARDS.UserInterface {
 
 		public TextMeshProUGUI levelInfoText;
 
+		public GameModeInfoButton gameModeInfoButton;
+
 		public void Active(bool b) {
 			//parent control
 			activating = b;
@@ -138,13 +140,15 @@ namespace CARDS.UserInterface {
 			if(hasObjectSelected) {
 				lm.text = "Place";
 				rm.text = "Deselect";
-				modelSelector.gameObject.SetActive(false);
+				modelSelector.gameObject.SetActive(true);
+				modelSelector.EnableTop(false);
 			} else {
 				lm.text = "Select";
 				rm.text = "Delete";
 				Vector2Int coord = Game.GetMousePosition() + offset;
 				if(Grid.nodes.ContainsKey(coord)) {
 					modelSelector.gameObject.SetActive(true);
+					modelSelector.EnableTop(true);
 					//Debug.Log(coord);
 					modelSelector.originalPos = currentLevel.GetPlate(coord).OccupiedOrigin - offset;
 					int id = currentLevel.GetPlate(currentLevel.GetPlate(coord).OccupiedOrigin).id;
@@ -163,6 +167,14 @@ namespace CARDS.UserInterface {
 				if(Grid.nodes.ContainsKey(coord)) {
 					currentPlacing.gameObject.SetActive(true);
 					currentPlacing.transform.position = new Vector3(coord.x - offset.x, 0, coord.y - offset.y);
+					//update model selector as well
+					{
+						modelSelector.originalPos = currentLevel.GetPlate(coord).OccupiedOrigin - offset;
+						GetOccupiedXYH(currentPlacingID, out int x, out int y, out int h);
+						modelSelector.x = x;
+						modelSelector.y = y;
+						modelSelector.h = h;
+					}
 					if(Input.GetMouseButtonDown(0)) {//left click
 						CancelLevelRenaming(false);
 						int id = currentLevel.GetPlate(coord).id;
@@ -270,6 +282,10 @@ namespace CARDS.UserInterface {
 			return null;
 		}
 		private void GetOccupiedXYH(int id, out int x, out int y, out int h) {
+			Debug.Log(id);
+			Debug.Log(PrefabManager.GetObject(id));
+			Debug.Log(PrefabManager.GetObject(id).gameObject);
+			Debug.Log(PrefabManager.GetObject(id).gameObject.GetComponent<Plate>());
 			Plate plate = PrefabManager.GetObject(id).gameObject.GetComponent<Plate>();
 			x = plate.occupiedX;
 			y = plate.occupiedY;
@@ -277,7 +293,9 @@ namespace CARDS.UserInterface {
 		}
 		private void RevertCoord(Vector2Int coord) {
 			GridInfo gi = currentLevel.GetPlate(coord);
-			GetOccupiedXYH(currentLevel.GetPlate(gi.OccupiedOrigin).id, out int x, out int y, out int h);
+			GridInfo plate = currentLevel.GetPlate(gi.OccupiedOrigin);
+			int id = plate.id == -1 ? 0 : plate.id;
+			GetOccupiedXYH(id, out int x, out int y, out int h);
 			Vector2Int oo = gi.OccupiedOrigin;
 			for(int i = 0; i < x; i++) {
 				for(int j = 0; j < y; j++) {
@@ -299,7 +317,7 @@ namespace CARDS.UserInterface {
 					}
 
 					GridInfo gi = currentLevel.GetPlate(v);
-					GetOccupiedXYH(gi.id, out int _x, out int _y, out int _h);
+					GetOccupiedXYH(gi.id == -1 ? 0 : gi.id, out int _x, out int _y, out int _h);
 					if(_x > 1 || _y > 1) {//has occupying
 						RevertCoord(v);
 					}
@@ -394,12 +412,18 @@ namespace CARDS.UserInterface {
 
 		public void UpdateLeftInfo() {
 			ValidType validType = CheckLevelValid(currentLevel);
+			gameModeInfoButton.SetRequirement(currentLevel);
 
 			string ColorText(bool valid, string content) {
 				return "<color=" + (valid ? "#FFFFFF>" : "#FF0000>") + content + "</color>";
 			}
 			string CombineText(params string[] ss) {
-				var bs = new bool[] { validType.spawn, validType.exit, validType.enemy, validType.obstacle };
+				var bs = new bool[] {
+					validType.spawn,
+					validType.exit,
+					validType.enemy,
+					validType.obstacle,
+				};
 				string result = "";
 				for(int i = 0; i < ss.Length; i++) {
 					result += ColorText(bs[i], ss[i]);
@@ -432,50 +456,20 @@ namespace CARDS.UserInterface {
 				}
 			}
 		}
-		public struct ValidType {
-			public bool spawn;
-			public bool exit;
-			public bool enemy;
-			public bool obstacle;
-			public ValidType(bool spawn, bool exit, bool enemy, bool obstacle) {
-				this.spawn = spawn;
-				this.exit = exit;
-				this.enemy = enemy;
-				this.obstacle = obstacle;
-			}
-		}
 
 		public static ValidType CheckLevelValid(Level level) {
 			CheckNumbers(level, out int num_spawn, out int num_exit, out int num_enemy, out int num_obstacle);
 
-			ValidType validType = new ValidType(true, true, true, true);
-
-			if(num_spawn < 1) {
-				validType.spawn = false;
-			}
-			if(level.winCondition is Annihilation) {
-				if(num_enemy < 1) {
-					validType.enemy = false;
-				}
-			} else if(level.winCondition is Evacuation) {
-				if(num_exit < 1) {
-					validType.exit = false;
-				}
-			} else if(level.winCondition is Survival) {
-
-			} else {
-				//throw new Exception(level.winCondition + " :| win condition error");
-				Debug.LogError(level.winCondition + " :| win condition error");
-			}
-			return validType;
+			return level.winCondition.CheckRequirementValid(num_spawn, num_exit, num_enemy, num_obstacle);
 		}
+
 		public static bool IsLevelValid(Level level) {
 			ValidType v = CheckLevelValid(level);
 			return v.enemy && v.exit && v.obstacle && v.spawn;
 		}
-		private WinConditionSection[] sections => new WinConditionSection[] { section2_wc, section3_wc, section4_wc };
+		private WinConditionSection[] Sections => new WinConditionSection[] { section2_wc, section3_wc, section4_wc };
 		private void SelectSection(WinConditionSection sec) {
-			foreach(var item in sections) {
+			foreach(WinConditionSection item in Sections) {
 				item.isSelected = item == sec;
 				item.left.enabled = item == sec;
 			}
